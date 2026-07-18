@@ -2189,3 +2189,27 @@ h2 {
 .demand-source-list li a:hover { text-decoration: underline; }
 .demand-source-list li svg { flex-shrink: 0; }
 .demand-source-list li small { color: var(--muted, #6b7280); font-size: 13px; line-height: 1.5; }
+
+.demand-plan { margin-top: 28px; }
+.demand-plan-body { display: grid; gap: 18px; }
+.demand-plan-sections { display: grid; gap: 14px; }
+.demand-plan-section {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.demand-plan-section h4 { margin: 0 0 10px; font-size: 16px; }
+.demand-plan-section p,
+.demand-plan-section li { color: var(--ink); font-size: 14px; line-height: 1.65; }
+.demand-plan-section ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.demand-plan-table { min-width: 720px; }
+.demand-plan-table td { white-space: normal; vertical-align: top; text-align: left; }
+.demand-plan-note {
+  padding: 12px 14px;
+  border-left: 3px solid var(--teal);
+  background: var(--teal-soft);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}

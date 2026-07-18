@@ -89,6 +89,58 @@ export function DemandDetail({ page }: DemandDetailProps) {
         </ul>
       </section>
 
+      {page.surveyForm ? (
+        <details className="fold-block demand-plan">
+          <summary className="fold-summary">
+            <span className="kicker">{page.surveyForm.kicker}</span>
+            <h3>{page.surveyForm.title}</h3>
+          </summary>
+          <div className="demand-plan-body">
+            <p className="eval-lead">{page.surveyForm.intro}</p>
+            <div className="demand-plan-sections">
+              {page.surveyForm.sections.map((section) => (
+                <article className="demand-plan-section" key={section.title}>
+                  <h4>{section.title}</h4>
+                  {section.body ? <p>{section.body}</p> : null}
+                  {section.bullets ? (
+                    <ul>
+                      {section.bullets.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.table ? (
+                    <div className="sim-table-wrap">
+                      <table className="sim-table demand-plan-table">
+                        <thead>
+                          <tr>
+                            {section.table.head.map((head) => (
+                              <th key={head}>{head}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row, rowIndex) => (
+                            <tr key={`${section.title}-${rowIndex}`}>
+                              {row.map((cell, index) => (
+                                <td className={index === 0 ? "row-label" : undefined} key={`${section.title}-${rowIndex}-${index}`}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+            <p className="demand-plan-note">{page.surveyForm.note}</p>
+          </div>
+        </details>
+      ) : null}
+
       {/* 6. 공론 질문 */}
       <div className="question-panel">
         <div>
