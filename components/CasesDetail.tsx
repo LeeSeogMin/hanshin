@@ -92,6 +92,23 @@ export function CasesDetail() {
         </ul>
       </div>
 
+      {/* 7-1. 출처 */}
+      <details className="fold-block">
+        <summary className="fold-summary">
+          <span className="kicker">출처</span>
+          <h3>이 페이지의 근거 자료</h3>
+        </summary>
+        <ul className="aptitude-notes">
+          {C.sources.map((src) => (
+            <li key={src.href}>
+              <a href={src.href} target="_blank" rel="noreferrer">
+                {src.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+
       {/* 8. 데이터 공백 (접기) */}
       <details className="fold-block">
         <summary className="fold-summary">

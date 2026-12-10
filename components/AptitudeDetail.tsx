@@ -98,7 +98,7 @@ export function AptitudeDetail() {
             <article className="aptitude-card" key={c.name}>
               <div className="aptitude-card-head">
                 <strong>{c.name}</strong>
-                <span className={`gap-tag tag-${c.grade === "강" ? "p1" : c.grade === "중" ? "p2" : "an"}`}>근거 {c.grade}</span>
+                <span className={`gap-tag tag-${c.grade.startsWith("강") ? "p1" : c.grade.startsWith("중") ? "p2" : "an"}`}>근거 {c.grade}</span>
               </div>
               <p>
                 <b>적성 폐지 때</b> {c.replaced}

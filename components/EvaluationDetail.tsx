@@ -6,7 +6,7 @@ export function EvaluationDetail() {
   const detail = sections.evaluation;
   const detailEvidence = cardEvidenceByMenu.evaluation;
   const detailCaption =
-    "data.xlsx 전국 패널을 1차 원자료로 SDID(비슷한 대학들을 섞어 만든 ‘닮은꼴 비교 기준’)를 직접 재현한 결과입니다. 비교군 대비 초과 하락의 방향은 강건하나(점추정 −1.5~−2.0), 신뢰구간이 넓고 효과의 약 86%가 2022년 선행 급락(＝적성고사 폐지, 계열제 무관)에 귀속됩니다. 남은 2023년 이후 한신 단독 이탈에서 다른 후보(브랜드·정원·일반 전형변경·만성 취약분야)가 기각되어 계열제가 사실상 유일 후보로 좁혀지나, ‘어떤 경로로’인지는 모집단위별 자료 전까지 단정할 수 없습니다.";
+    "data.xlsx 전국 패널을 1차 원자료로 SDID(비슷한 대학들을 섞어 만든 ‘닮은꼴 비교 기준’)를 직접 재현한 결과입니다. 비교군보다 더 떨어진 방향은 같게 나오지만(점추정 −1.5~−2.0), 신뢰구간이 넓고 가짜 처치연도 2022(계열제 1년 전)에서도 추정치의 약 86%가 나타나 계열제 이전 충격에 오염돼 있습니다. 이 그래프로는 크기와 인과를 판정하지 않습니다. 2023년 이후 한신의 회복 부진에서 계열제는 유력한 원인 후보이나 단정하지 않습니다.";
 
   return (
     <section className="detail-section eval-page" aria-labelledby="evaluation-title">
