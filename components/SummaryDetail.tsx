@@ -63,9 +63,9 @@ function toneOf(v: number) {
 
 const kinds: SummaryEventKind[] = ["full", "reorg", "add", "essay"];
 
-// 그림 1·2 공용 눈금 (가로 2016~2025학년도)
+// 그림 1·2 공용 눈금 (가로 2016~2026학년도)
 function makeScale(yMin: number, yMax: number) {
-  const x = (year: number) => LEFT + ((year - 2016) / 9) * (RIGHT - LEFT);
+  const x = (year: number) => LEFT + ((year - 2016) / 10) * (RIGHT - LEFT);
   const y = (v: number) => BOTTOM - ((v - yMin) / (yMax - yMin)) * (BOTTOM - TOP);
   const path = (values: number[]) =>
     values.map((v, i) => `${i === 0 ? "M" : "L"}${x(trendYears[i]).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
@@ -85,7 +85,7 @@ function spreadLabels<T extends { value: number }>(items: T[], y: (v: number) =>
 
 const trendScale = makeScale(0, 22);
 const trendLabels = spreadLabels(
-  trendSeries.map((t) => ({ name: t.name, kind: t.kind, value: t.values[9] })),
+  trendSeries.map((t) => ({ name: t.name, kind: t.kind, value: t.values[10] })),
   trendScale.y
 );
 const trendMarks = [
@@ -96,8 +96,8 @@ const trendMarks = [
 const sdidScale = makeScale(4, 11);
 const sdidLabels = spreadLabels(
   [
-    { name: "한신대", kind: "hs", value: sdidSeries.hanshin[9] },
-    { name: "가상의 비교 대학", kind: "median", value: sdidSeries.synth[9] }
+    { name: "한신대", kind: "hs", value: sdidSeries.hanshin[10] },
+    { name: "가상의 비교 대학", kind: "median", value: sdidSeries.synth[10] }
   ],
   sdidScale.y
 );
@@ -137,7 +137,7 @@ export function SummaryDetail() {
             className="summary-chart"
             viewBox={`0 0 ${W} ${H}`}
             role="img"
-            aria-label="2016~2025학년도 한신대, 경기도 대학 평균, 전체 대학 평균, 경기권 9개 대학의 경쟁률. 2025학년도 한신대 6.9, 경기도 대학 평균 9.39, 전체 대학 평균 7.57."
+            aria-label="2016~2026학년도 한신대, 경기도 대학 평균, 전체 대학 평균, 경기권 9개 대학의 경쟁률. 2026학년도 한신대 7.1, 경기도 대학 평균 10.09, 전체 대학 평균 8.19."
           >
             {[0, 5, 10, 15, 20].map((v) => (
               <g key={v}>
@@ -216,16 +216,16 @@ export function SummaryDetail() {
             className="summary-chart"
             viewBox={`0 0 ${W} ${H}`}
             role="img"
-            aria-label="2016~2025학년도 한신대와 가상의 비교 대학 경쟁률. 2025학년도 한신대 6.9, 가상의 비교 대학 9.25."
+            aria-label="2016~2026학년도 한신대와 가상의 비교 대학 경쟁률. 2026학년도 한신대 7.1, 가상의 비교 대학 10.75."
           >
             <rect
               x={sdidScale.x(2023) - 14}
               y={TOP}
-              width={sdidScale.x(2025) - sdidScale.x(2023) + 28}
+              width={sdidScale.x(2026) - sdidScale.x(2023) + 28}
               height={BOTTOM - TOP}
               className="sc-base"
             />
-            <text x={sdidScale.x(2024)} y={BOTTOM - 8} textAnchor="middle" className="sc-note">
+            <text x={sdidScale.x(2024.5)} y={BOTTOM - 8} textAnchor="middle" className="sc-note">
               계열 모집 기간
             </text>
             {[4, 5, 6, 7, 8, 9, 10, 11].map((v) => (
@@ -265,7 +265,7 @@ export function SummaryDetail() {
             {sdidSeries.hanshin.map((v, i) => (
               <circle key={trendYears[i]} cx={sdidScale.x(trendYears[i])} cy={sdidScale.y(v)} r={4} className="sc-dot-hs" />
             ))}
-            {[6, 7, 8, 9].map((i) => (
+            {[6, 7, 8, 9, 10].map((i) => (
               <g key={i}>
                 <text x={sdidScale.x(trendYears[i]) + (i < 8 ? 18 : 0)} y={sdidScale.y(sdidSeries.synth[i]) - 10} textAnchor="middle" className="sc-end sc-end-median">
                   {sdidSeries.synth[i].toFixed(1)}
