@@ -12,6 +12,9 @@ type SiteHeaderProps = {
   requestsActive?: boolean;
 };
 
+// 자료 요청 메뉴는 당분간 숨김(2026-12-10 사용자 지시). 다시 보이려면 true로 바꾼다.
+const SHOW_REQUESTS = false;
+
 export function SiteHeader({ activeKey, boardActive = false, requestsActive = false }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const brandHref = activeKey === "home" && !boardActive && !requestsActive ? "#top" : "/";
@@ -38,10 +41,12 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
               {item.label}
             </a>
           ))}
-          <a className={requestsActive ? "nav-button active" : "nav-button"} href="/requests">
-            <ClipboardList aria-hidden="true" size={18} />
-            자료 요청
-          </a>
+          {SHOW_REQUESTS ? (
+            <a className={requestsActive ? "nav-button active" : "nav-button"} href="/requests">
+              <ClipboardList aria-hidden="true" size={18} />
+              자료 요청
+            </a>
+          ) : null}
           <a className={boardActive ? "nav-button active" : "nav-button"} href="/board">
             <MessageSquareText aria-hidden="true" size={18} />
             자유게시판
@@ -79,14 +84,16 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
               <span>{item.label}</span>
             </a>
           ))}
-          <a
-            className={requestsActive ? "mobile-nav-button active" : "mobile-nav-button"}
-            href="/requests"
-            onClick={closeMobile}
-          >
-            <ClipboardList aria-hidden="true" size={18} />
-            <span>자료 요청</span>
-          </a>
+          {SHOW_REQUESTS ? (
+            <a
+              className={requestsActive ? "mobile-nav-button active" : "mobile-nav-button"}
+              href="/requests"
+              onClick={closeMobile}
+            >
+              <ClipboardList aria-hidden="true" size={18} />
+              <span>자료 요청</span>
+            </a>
+          ) : null}
           <a
             className={boardActive ? "mobile-nav-button active" : "mobile-nav-button"}
             href="/board"

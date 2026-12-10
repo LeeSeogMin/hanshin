@@ -8,7 +8,7 @@ export function RequestsDetail() {
         <h1 id="requests-title" className="eval-hero-h1">
           {Q.headline}
         </h1>
-        <p className="eval-hero-sub">{Q.lead}</p>
+        {Q.lead ? <p className="eval-hero-sub">{Q.lead}</p> : null}
       </header>
 
       {Q.groups.map((g) => (
