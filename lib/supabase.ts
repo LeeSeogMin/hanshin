@@ -17,7 +17,7 @@ export type BoardPost = {
   id: string;
   author_name: string;
   affiliation: string | null;
-  category: "계열제 평가" | "계열제 보완" | "전공신설" | "기타";
+  category: "계열제 평가" | "전공운영 재설계" | "계열제 보완" | "전공신설" | "기타";
   body: string;
   created_at: string;
 };
