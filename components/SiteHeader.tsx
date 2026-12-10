@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { House, Menu, MessageSquareText, X, ClipboardList } from "lucide-react";
+import { House, Menu, LayoutDashboard, X, ClipboardList } from "lucide-react";
 import { menuItems, type MenuKey } from "@/lib/content";
 
-export type NavKey = "home" | MenuKey | "future" | "demand";
+export type NavKey = "home" | "summary" | MenuKey | "future" | "demand";
 
 type SiteHeaderProps = {
   activeKey?: NavKey;
@@ -35,6 +35,10 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
           <a className={activeKey === "home" ? "nav-button active" : "nav-button"} href="/">
             <House aria-hidden="true" size={18} />홈
           </a>
+          <a className={activeKey === "summary" ? "nav-button active" : "nav-button"} href="/summary">
+            <LayoutDashboard aria-hidden="true" size={18} />
+            종합
+          </a>
           {menuItems.map((item) => (
             <a key={item.key} className={item.key === activeKey ? "nav-button active" : "nav-button"} href={item.href}>
               <item.icon aria-hidden="true" size={18} />
@@ -47,10 +51,6 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
               자료 요청
             </a>
           ) : null}
-          <a className={boardActive ? "nav-button active" : "nav-button"} href="/board">
-            <MessageSquareText aria-hidden="true" size={18} />
-            자유게시판
-          </a>
         </nav>
         <button
           className="icon-button mobile-toggle"
@@ -73,6 +73,14 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
             <House aria-hidden="true" size={18} />
             <span>홈</span>
           </a>
+          <a
+            className={activeKey === "summary" ? "mobile-nav-button active" : "mobile-nav-button"}
+            href="/summary"
+            onClick={closeMobile}
+          >
+            <LayoutDashboard aria-hidden="true" size={18} />
+            <span>종합</span>
+          </a>
           {menuItems.map((item) => (
             <a
               key={item.key}
@@ -94,14 +102,6 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
               <span>자료 요청</span>
             </a>
           ) : null}
-          <a
-            className={boardActive ? "mobile-nav-button active" : "mobile-nav-button"}
-            href="/board"
-            onClick={closeMobile}
-          >
-            <MessageSquareText aria-hidden="true" size={18} />
-            <span>자유게시판</span>
-          </a>
         </nav>
       ) : null}
     </>

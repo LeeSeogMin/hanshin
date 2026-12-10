@@ -2245,3 +2245,81 @@ h2 {
   .nav-button svg { display: none; }
   .nav-button { padding: 0 8px; }
 }
+
+/* ── 종합 페이지 ── */
+.summary-head { margin-bottom: 8px; }
+.summary-sheet {
+  margin-top: 28px;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.summary-caption { max-width: 900px; margin: 8px 0 14px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.summary-chart-wrap { overflow-x: auto; }
+.summary-chart { display: block; width: 100%; min-width: 720px; height: auto; }
+.sc-base { fill: var(--surface-muted); }
+.sc-grid { stroke: var(--line); stroke-width: 1; }
+.sc-grid-100 { stroke: var(--muted); stroke-dasharray: 2 4; }
+.sc-axis { fill: var(--muted); font-size: 13px; }
+.sc-note { fill: var(--muted); font-size: 12px; }
+.sc-line { fill: none; stroke: #b9bdb6; stroke-width: 1.6; }
+.sc-line-median { fill: none; stroke: var(--teal-dark); stroke-width: 2.6; stroke-dasharray: 7 5; }
+.sc-line-hs { fill: none; stroke: var(--rose); stroke-width: 4; stroke-linejoin: round; }
+.sc-dot-hs { fill: var(--surface); stroke: var(--rose); stroke-width: 2.5; }
+.sc-mark { stroke-width: 1.4; stroke-dasharray: 4 4; }
+.sc-mark-muted { stroke: var(--muted); }
+.sc-mark-hs { stroke: var(--rose); }
+.sc-mark-text { font-size: 13.5px; font-weight: 700; }
+.sc-mark-text-muted { fill: var(--ink); }
+.sc-mark-text-hs { fill: var(--rose); }
+.sc-leader { stroke: #b9bdb6; stroke-width: 1; }
+.sc-end { font-size: 13px; fill: var(--muted); }
+.sc-end-hs { fill: var(--rose); font-weight: 800; font-size: 14px; }
+.sc-end-median { fill: var(--teal-dark); font-weight: 800; }
+.summary-points { margin: 18px 0 0; padding-left: 20px; max-width: 920px; }
+.summary-points li { margin-top: 8px; font-size: 16px; line-height: 1.7; }
+.summary-gaps { margin-top: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.summary-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.summary-chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.chip-full { background: var(--rose); color: #fff; }
+.chip-reorg { background: var(--surface); color: var(--rose); border-color: var(--rose); }
+.chip-add { background: var(--surface); color: var(--teal-dark); border-color: var(--teal); }
+.chip-essay { background: var(--surface); color: #6b5a2a; border-color: var(--gold); }
+.summary-scale { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; color: var(--muted); font-size: 12.5px; }
+.summary-scale i { font-style: normal; padding: 3px 7px; border-radius: 4px; color: var(--ink); }
+.summary-grid { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.summary-grid thead th { padding: 6px 4px; font-size: 14px; color: var(--muted); text-align: center; }
+.summary-grid thead th small { display: block; font-size: 11.5px; font-weight: 600; }
+.summary-grid thead th:first-child, .summary-grid tbody th { width: 128px; text-align: left; }
+.summary-grid tbody th { padding: 8px 6px; font-size: 14.5px; }
+.summary-grid tbody th small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 500; }
+.summary-grid td { padding: 8px 6px; border-radius: 6px; vertical-align: top; text-align: center; }
+.summary-grid td strong { display: block; font-size: 18px; }
+.summary-grid td .summary-chip { margin-top: 4px; }
+.summary-row-hs th { color: var(--rose); }
+.summary-row-hs td { box-shadow: inset 0 0 0 2px var(--rose); }
+.summary-cell-t1 { background: #ecc3ba; }
+.summary-cell-t2 { background: var(--rose-soft); }
+.summary-cell-t3 { background: var(--surface-muted); }
+.summary-cell-t4 { background: var(--green-soft); }
+.summary-cell-t5 { background: #b9dccf; }
+.summary-verdict p { max-width: 920px; }
+.summary-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.summary-links a { padding: 7px 12px; border: 1px solid var(--teal); border-radius: 8px; color: var(--teal-dark); font-weight: 700; text-decoration: none; }
+@media (max-width: 760px) {
+  .summary-sheet { padding: 18px 14px; }
+  .summary-points li { font-size: 15px; }
+}
+@media print {
+  .site-header, .mobile-nav, .footer { display: none; }
+  .summary-sheet { break-inside: avoid; break-after: page; border: 0; }
+}
