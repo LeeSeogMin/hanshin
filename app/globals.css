@@ -2312,6 +2312,44 @@ h2 {
 .summary-cell-t3 { background: var(--surface-muted); }
 .summary-cell-t4 { background: var(--green-soft); }
 .summary-cell-t5 { background: #b9dccf; }
+.summary-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.summary-parts a {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.summary-parts a b, .summary-part-title b {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--teal-dark); color: #fff; font-size: 15px;
+}
+.summary-parts a b { grid-row: span 2; }
+.summary-parts a span { font-weight: 800; font-size: 16px; }
+.summary-parts a small { color: var(--muted); font-size: 13px; }
+.summary-part-title { display: flex; align-items: center; gap: 10px; margin: 44px 0 0; font-size: 24px; scroll-margin-top: 90px; }
+.summary-part-lead { max-width: 900px; margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.summary-part-title + .summary-sheet { margin-top: 14px; }
+.summary-sheet h3 { margin: 4px 0 0; font-size: 21px; }
+.sc-line-gyeonggi { fill: none; stroke: var(--teal-dark); stroke-width: 2.6; stroke-dasharray: 7 5; }
+.sc-line-all { fill: none; stroke: #6b5a2a; stroke-width: 2.2; stroke-dasharray: 2 4; }
+.sc-end-gyeonggi { fill: var(--teal-dark); font-weight: 800; }
+.sc-end-all { fill: #6b5a2a; font-weight: 800; }
+.summary-placebo { max-width: 760px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-muted); }
+.summary-placebo h4 { margin: 0 0 10px; font-size: 16px; }
+.summary-placebo p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.placebo-row { display: grid; grid-template-columns: 250px 1fr 64px; gap: 10px; align-items: center; padding: 4px 0; font-size: 14.5px; }
+.placebo-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.placebo-row.star span, .placebo-row.star strong { color: var(--rose); font-weight: 800; }
+.placebo-row.actual span { font-weight: 800; }
+.placebo-track { position: relative; height: 16px; background: var(--surface); border-radius: 4px; }
+.placebo-track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.placebo-track i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.placebo-track i.neg { background: var(--rose); }
+.placebo-track i.pos { background: var(--teal); }
+@media (max-width: 760px) {
+  .summary-parts { grid-template-columns: 1fr; }
+  .placebo-row { grid-template-columns: 1fr 64px; }
+  .placebo-row .placebo-track { grid-column: 1 / -1; grid-row: 2; }
+}
 .summary-verdict p { max-width: 920px; }
 .summary-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .summary-links a { padding: 7px 12px; border: 1px solid var(--teal); border-radius: 8px; color: var(--teal-dark); font-weight: 700; text-decoration: none; }
