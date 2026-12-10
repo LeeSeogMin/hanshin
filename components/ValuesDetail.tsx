@@ -130,33 +130,11 @@ export function ValuesDetail() {
         <p>{V.propositions.conclusion}</p>
       </section>
 
-      {/* 8. 의견 4개 항 검토 */}
-      <section className="eval-story">
-        <span className="kicker">{V.opinion.kicker}</span>
-        <h2>{V.opinion.title}</h2>
-        <p className="eval-lead">{V.opinion.lead}</p>
-        <div className="sim-table-wrap">
-          <table className="sim-table aptitude-options">
-            <thead>
-              <tr>
-                <th>의견</th>
-                <th>판정</th>
-                <th>검토</th>
-              </tr>
-            </thead>
-            <tbody>
-              {V.opinion.rows.map((r) => (
-                <tr key={r.claim}>
-                  <td className="row-label">{r.claim}</td>
-                  <td>{r.grade}</td>
-                  <td>{r.review}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="eval-lead values-note">{V.opinion.conclusion}</p>
-      </section>
+      {/* 8. 관련 페이지 안내 */}
+      <p className="eval-lead values-note">
+        「AI 시대 한신대학교의 학제개편 방향에 대한 의견」 4개 항 검토는 <a href="/future">AI 시대 미래전략</a> 메뉴에 있습니다. 학과 최소 정원을 보장하는 설계안은{" "}
+        <a href="/improvement">전공운영 재설계</a> 메뉴에서 다룹니다.
+      </p>
 
       {/* 9. 한계 */}
       <details className="fold-block">

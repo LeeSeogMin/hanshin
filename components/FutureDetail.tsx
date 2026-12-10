@@ -1,5 +1,5 @@
 import { Ban } from "lucide-react";
-import { futurePage as F } from "@/lib/content";
+import { aiOpinionReview as O, futurePage as F } from "@/lib/content";
 
 export function FutureDetail() {
   return (
@@ -95,6 +95,34 @@ export function FutureDetail() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* 7-1. 의견 4개 항 검토 */}
+      <section className="eval-story">
+        <span className="kicker">{O.kicker}</span>
+        <h2>{O.title}</h2>
+        <p className="eval-lead">{O.lead}</p>
+        <div className="sim-table-wrap">
+          <table className="sim-table aptitude-options">
+            <thead>
+              <tr>
+                <th>의견</th>
+                <th>판정</th>
+                <th>검토</th>
+              </tr>
+            </thead>
+            <tbody>
+              {O.rows.map((r) => (
+                <tr key={r.claim}>
+                  <td className="row-label">{r.claim}</td>
+                  <td>{r.grade}</td>
+                  <td>{r.review}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="eval-lead values-note">{O.conclusion}</p>
       </section>
 
       {/* 8. 공론 질문 */}
