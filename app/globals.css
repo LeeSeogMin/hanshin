@@ -2227,3 +2227,8 @@ h2 {
 .aptitude-options { min-width: 760px; }
 .aptitude-sources { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; font-size: 13px; }
 .aptitude-sources a { color: var(--teal-dark); font-weight: 700; overflow-wrap: anywhere; }
+
+/* 선호와 미래 · 네 가치 페이지 */
+.values-table td { white-space: normal; text-align: left; }
+.values-note { margin-top: 14px; }
+.values-quote { margin: 18px 0 0; padding: 14px 18px; border-left: 4px solid var(--teal); background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.7; }
