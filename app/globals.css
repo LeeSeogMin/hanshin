@@ -2232,3 +2232,16 @@ h2 {
 .values-table td { white-space: normal; text-align: left; }
 .values-note { margin-top: 14px; }
 .values-quote { margin: 18px 0 0; padding: 14px 18px; border-left: 4px solid var(--teal); background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.7; }
+
+/* 자료 요청 페이지 */
+.requests-table { min-width: 880px; }
+.requests-table td:nth-child(1), .requests-table td:nth-child(5) { white-space: nowrap; min-width: 0; }
+
+/* 상단 메뉴 8개(자료 요청 추가) — 넓은 화면에서도 한 줄 유지 */
+@media (max-width: 1440px) {
+  .nav-button { padding: 0 9px; font-size: 14px; gap: 6px; }
+}
+@media (max-width: 1320px) {
+  .nav-button svg { display: none; }
+  .nav-button { padding: 0 8px; }
+}

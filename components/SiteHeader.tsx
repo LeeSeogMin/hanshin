@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { House, Menu, MessageSquareText, X } from "lucide-react";
+import { House, Menu, MessageSquareText, X, ClipboardList } from "lucide-react";
 import { menuItems, type MenuKey } from "@/lib/content";
 
 export type NavKey = "home" | MenuKey | "future" | "demand";
@@ -9,11 +9,12 @@ export type NavKey = "home" | MenuKey | "future" | "demand";
 type SiteHeaderProps = {
   activeKey?: NavKey;
   boardActive?: boolean;
+  requestsActive?: boolean;
 };
 
-export function SiteHeader({ activeKey, boardActive = false }: SiteHeaderProps) {
+export function SiteHeader({ activeKey, boardActive = false, requestsActive = false }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const brandHref = activeKey === "home" && !boardActive ? "#top" : "/";
+  const brandHref = activeKey === "home" && !boardActive && !requestsActive ? "#top" : "/";
 
   const closeMobile = () => setMobileOpen(false);
 
@@ -37,6 +38,10 @@ export function SiteHeader({ activeKey, boardActive = false }: SiteHeaderProps) 
               {item.label}
             </a>
           ))}
+          <a className={requestsActive ? "nav-button active" : "nav-button"} href="/requests">
+            <ClipboardList aria-hidden="true" size={18} />
+            자료 요청
+          </a>
           <a className={boardActive ? "nav-button active" : "nav-button"} href="/board">
             <MessageSquareText aria-hidden="true" size={18} />
             자유게시판
@@ -74,6 +79,14 @@ export function SiteHeader({ activeKey, boardActive = false }: SiteHeaderProps) 
               <span>{item.label}</span>
             </a>
           ))}
+          <a
+            className={requestsActive ? "mobile-nav-button active" : "mobile-nav-button"}
+            href="/requests"
+            onClick={closeMobile}
+          >
+            <ClipboardList aria-hidden="true" size={18} />
+            <span>자료 요청</span>
+          </a>
           <a
             className={boardActive ? "mobile-nav-button active" : "mobile-nav-button"}
             href="/board"
