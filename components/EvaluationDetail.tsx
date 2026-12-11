@@ -44,6 +44,52 @@ export function EvaluationDetail() {
         ))}
       </div>
 
+      {/* 2-1. 경기 남부·유사 규모 대학 비교 (2026-12-11) */}
+      <section className="eval-story eval-detail-main" aria-labelledby="eval-peers-title">
+        <span className="kicker">{E.peers.kicker}</span>
+        <h2 id="eval-peers-title">{E.peers.title}</h2>
+        <p className="eval-lead">{E.peers.lead}</p>
+        <div className="sim-table-wrap">
+          <table className="sim-table">
+            <thead>
+              <tr>
+                {E.peers.columns.map((c) => (
+                  <th key={c}>{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {E.peers.rows.map((r) => (
+                <tr className={r.hanshin ? "row-best" : undefined} key={r.cells[0]}>
+                  {r.cells.map((cell, ci) => (
+                    <td className={ci === 0 ? "row-label" : undefined} key={ci}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>{E.peers.findingsTitle}</h3>
+        <ol className="eval-logic-steps">
+          {E.peers.findings.map((f, fi) => (
+            <li className="eval-logic-step" key={fi}>
+              <span className="eval-step-num">{fi + 1}</span>
+              <div>
+                <h3>{f.label}</h3>
+                <p>{f.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <ul className="aptitude-notes">
+          {E.peers.cautions.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      </section>
+
       {/* 3. 핵심 분석 — SDID (메인·펼침) */}
       <section className="eval-story eval-detail-main">
         <span className="kicker">
