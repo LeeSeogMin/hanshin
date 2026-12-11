@@ -49,7 +49,7 @@ export function IssueDetail({ menuKey }: IssueDetailProps) {
           ))}
         </div>
         <p className="bluf-plain">
-          <span className="bluf-tag">쉽게 말하면</span>
+          <span className="bluf-tag">핵심 해석</span>
           {summary.plain}
         </p>
       </div>
@@ -70,7 +70,7 @@ export function IssueDetail({ menuKey }: IssueDetailProps) {
         <figure className="analysis-figure">
           <div className="analysis-figure-heading">
             <span className="kicker">분석 그래프</span>
-            <h3>한신대 vs 합성대조군 — 비교 대학보다 더 내려갔는지 검증(SDID)</h3>
+            <h3>한신대와 합성 비교군의 경쟁률 변화(합성 이중차분)</h3>
           </div>
           <div className="analysis-figure-scroll">
             <Image

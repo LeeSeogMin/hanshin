@@ -96,9 +96,9 @@ export function EvaluationDetail() {
           <FlaskConical aria-hidden="true" size={15} />
           핵심 분석 · 비슷한 대학과 비교(SDID)
         </span>
-        <h2>한신대 vs 합성대조군 — 비교 대학보다 더 내려갔는지 검증(SDID)</h2>
+        <h2>한신대와 합성 비교군의 경쟁률 변화(합성 이중차분)</h2>
         <p className="eval-detail-note">
-          여기서부터는 방법론 용어(SDID·합성대조군·플라시보 등)가 포함된 정밀 분석입니다. 같은 내용을 쉬운 그림으로
+          여기서부터는 방법론 용어(SDID·합성대조군·플라시보 등)가 포함된 정밀 분석입니다. 같은 내용을 분석 결과으로
           본 ‘한신·평택 비교’는 아래에 접어 두었습니다.
         </p>
         <p className="eval-lead">{detail.lead}</p>
@@ -106,7 +106,7 @@ export function EvaluationDetail() {
         <figure className="analysis-figure">
           <div className="analysis-figure-heading">
             <span className="kicker">분석 그래프</span>
-            <h3>한신대 vs 합성대조군 — 비교 대학보다 더 내려갔는지 검증(SDID)</h3>
+            <h3>한신대와 합성 비교군의 경쟁률 변화(합성 이중차분)</h3>
           </div>
           <div className="analysis-figure-scroll">
             <Image

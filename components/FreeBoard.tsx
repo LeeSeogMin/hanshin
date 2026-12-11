@@ -54,7 +54,7 @@ export function FreeBoard() {
       .limit(30);
 
     if (loadError) {
-      setError("게시글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      setError("게시글을 불러오지 못했습니다. 잠시 후 다시 시도하십시오.");
     } else {
       setPosts((data ?? []) as BoardPost[]);
     }
@@ -85,12 +85,12 @@ export function FreeBoard() {
     const body = form.body.trim();
 
     if (!author || body.length < 5) {
-      setError("이름과 5자 이상의 의견을 입력해 주세요.");
+      setError("이름과 5자 이상의 의견을 입력하십시오.");
       return;
     }
 
     if (body.length > 1200) {
-      setError("의견은 1200자 이내로 입력해 주세요.");
+      setError("의견은 1200자 이내로 입력하십시오.");
       return;
     }
 
@@ -105,7 +105,7 @@ export function FreeBoard() {
     });
 
     if (insertError) {
-      setError("등록에 실패했습니다. 입력 내용을 확인하고 다시 시도해 주세요.");
+      setError("등록에 실패했습니다. 입력 내용을 확인한 뒤 다시 시도하십시오.");
     } else {
       setForm(initialForm);
       setMessage("의견이 등록되었습니다.");
@@ -132,7 +132,7 @@ export function FreeBoard() {
       <div className="board-heading">
         <div>
           <span className="kicker">자유게시판</span>
-          <h2>입장보다 근거를 남깁니다.</h2>
+          <h2>의견의 근거를 함께 제시해 주십시오.</h2>
           <p>
             의견은 공개 게시글로 등록됩니다. 개인정보, 비방, 확인되지 않은 개인 신상은 쓰지 않는 것을
             원칙으로 합니다.
@@ -192,13 +192,13 @@ export function FreeBoard() {
               value={form.body}
               maxLength={1200}
               onChange={(event) => setForm((prev) => ({ ...prev, body: event.target.value }))}
-              placeholder="쟁점, 근거, 추가로 확인해야 할 자료를 적어 주세요."
+              placeholder="쟁점, 근거, 추가 확인이 필요한 자료를 적으십시오."
               required
             />
           </label>
 
           <label className="hidden-field" aria-hidden="true">
-            비워두세요
+            입력하지 마십시오
             <input
               tabIndex={-1}
               name="website"
@@ -209,7 +209,7 @@ export function FreeBoard() {
           </label>
 
           <div className="form-footer">
-            <span className={remaining < 0 ? "over-limit" : ""}>{remaining}자 남음</span>
+            <span className={remaining < 0 ? "over-limit" : ""}>{remaining}자 입력 가능</span>
             <button className="submit-link" type="submit" disabled={posting}>
               <Send aria-hidden="true" size={17} />
               {posting ? "등록 중" : "등록"}

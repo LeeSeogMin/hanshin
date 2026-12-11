@@ -6,7 +6,7 @@ export function ProcessSection() {
     <section className="process-section">
       <div className="section-heading">
         <span className="kicker">진행 구조</span>
-        <h2>공개, 숙의, 비교의 순서로 갑니다.</h2>
+        <h2>자료 공개, 의견 수렴, 대안 비교 순으로 진행합니다.</h2>
       </div>
       <div className="process-grid">
         {processSteps.map((step, index) => (

@@ -22,7 +22,7 @@ export function RequestsDetail() {
                   <th>번호</th>
                   <th>자료</th>
                   <th>세부 내용</th>
-                  <th>왜 필요한가</th>
+                  <th>요청 이유</th>
                   <th>우선</th>
                 </tr>
               </thead>
