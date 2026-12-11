@@ -27,7 +27,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
         <p className="eval-hero-sub">{I.hero.headlineSub}</p>
       </header>
 
-      {/* === 축 ② 전면 → 증분형 보조 맞추기 === */}
+      {/* === 축 ② 대규모 전환 → 증분형 보조 맞추기 === */}
       {activeKey === "incremental" ? (
         <section className="eval-story">
           <span className="kicker">{I.incremental.kicker}</span>

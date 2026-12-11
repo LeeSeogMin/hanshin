@@ -6,7 +6,7 @@ export function EvaluationDetail() {
   const detail = sections.evaluation;
   const detailEvidence = cardEvidenceByMenu.evaluation;
   const detailCaption =
-    "data.xlsx 전국 패널을 1차 원자료로 SDID(비슷한 대학들을 섞어 만든 ‘닮은꼴 비교 기준’)를 직접 재현한 결과입니다. 비교군보다 더 떨어진 방향은 같게 나오지만(점추정 −1.4~−2.1, 2016~2026학년도·본교 값 기준), 가짜 처치연도 2022(계열제 1년 전)에서도 같은 크기(−2.02)가 나와 추정값을 계열제 이전 충격과 나눌 수 없습니다. 이 그래프로는 크기와 인과를 판정하지 않습니다. 2023년 이후 한신의 회복 부진에서 계열제는 유력한 원인 후보이나 단정하지 않습니다.";
+    "data.xlsx 전국 패널을 1차 원자료로 SDID(비슷한 대학들을 섞어 만든 ‘닮은꼴 비교 기준’)를 직접 재현한 결과입니다. 비교군보다 더 떨어진 방향은 같게 나오지만(점추정 −1.4~−2.2, 2016~2026학년도·본교 값 기준, 경기대·명지대 제외), 가짜 처치연도 2022(계열제 1년 전)에서도 같은 크기(−1.99)가 나와 추정값을 계열제 이전 충격과 나눌 수 없습니다. 이 그래프로는 크기와 인과를 판정하지 않습니다. 2023년 이후 한신의 상대적 회복 부진에서 계열제는 1순위 원인 후보이나, 원인인지와 영향의 크기는 판정하지 못했습니다.";
 
   return (
     <section className="detail-section eval-page" aria-labelledby="evaluation-title">
@@ -96,7 +96,7 @@ export function EvaluationDetail() {
           <FlaskConical aria-hidden="true" size={15} />
           핵심 분석 · 비슷한 대학과 비교(SDID)
         </span>
-        <h2>한신대 vs 합성대조군 — 계열제 효과 직접검증(SDID)</h2>
+        <h2>한신대 vs 합성대조군 — 비교 대학보다 더 내려갔는지 검증(SDID)</h2>
         <p className="eval-detail-note">
           여기서부터는 방법론 용어(SDID·합성대조군·플라시보 등)가 포함된 정밀 분석입니다. 같은 내용을 쉬운 그림으로
           본 ‘한신·평택 비교’는 아래에 접어 두었습니다.
@@ -106,12 +106,12 @@ export function EvaluationDetail() {
         <figure className="analysis-figure">
           <div className="analysis-figure-heading">
             <span className="kicker">분석 그래프</span>
-            <h3>한신대 vs 합성대조군 — 계열제 효과 직접검증(SDID)</h3>
+            <h3>한신대 vs 합성대조군 — 비교 대학보다 더 내려갔는지 검증(SDID)</h3>
           </div>
           <div className="analysis-figure-scroll">
             <Image
               src="/images/evaluation-competition-analysis.svg"
-              alt="한신대와 합성대조군(SDID)의 2016~2025 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
+              alt="한신대와 합성대조군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
               width={1600}
               height={1040}
               priority

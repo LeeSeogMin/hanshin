@@ -46,7 +46,7 @@ const endLabels = (() => {
 
 const marks: { year: number; row: number; text: string; tone: string; end?: boolean }[] = [
   { year: 2022, row: 0, text: "2022 적성고사 폐지(11개 대학 공통)", tone: "muted", end: true },
-  { year: 2023, row: 1, text: "2023 한신: 모든 전형을 계열 모집으로", tone: "hs" },
+  { year: 2023, row: 1, text: "2023 한신: 수시 448명 계열 모집", tone: "hs" },
   { year: 2025, row: 0, text: "2024~2026 다른 대학: 자율전공 추가", tone: "muted" }
 ];
 
@@ -137,7 +137,7 @@ export function SummaryDetail() {
             className="summary-chart"
             viewBox={`0 0 ${W} ${H}`}
             role="img"
-            aria-label="2016~2026학년도 한신대, 경기도 대학 평균, 전체 대학 평균, 경기권 9개 대학의 경쟁률. 2026학년도 한신대 7.1, 경기도 대학 평균 10.09, 전체 대학 평균 8.19."
+            aria-label="2016~2026학년도 한신대, 경기도 대학 평균, 전체 대학 평균, 경기 남부 비교 대학 8곳의 경쟁률. 2026학년도 한신대 7.1, 경기도 대학 평균 10.09, 전체 대학 평균 8.19."
           >
             {[0, 5, 10, 15, 20].map((v) => (
               <g key={v}>
