@@ -5,7 +5,7 @@ export function IssueMenuGrid() {
     <section className="menu-section" id="issues">
       <div className="section-heading">
         <span className="kicker">다섯 상위 메뉴</span>
-        <h2>프로젝트 목적에서 다섯 상위 쟁점으로 연결합니다.</h2>
+        <h2>다섯 가지 검토 쟁점</h2>
       </div>
       <div className="menu-grid">
         {menuItems.map((item) => {

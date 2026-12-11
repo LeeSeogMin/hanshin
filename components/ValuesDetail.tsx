@@ -143,7 +143,7 @@ export function ValuesDetail() {
             <TriangleAlert aria-hidden="true" size={15} />
             한계
           </span>
-          <h3>이 페이지로 말할 수 없는 것</h3>
+          <h3>판단의 한계</h3>
         </summary>
         <ul className="aptitude-notes">
           {V.limits.map((n) => (

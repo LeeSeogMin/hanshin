@@ -6,13 +6,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 const homeSummary = [
   {
     label: "목적",
-    title: "판단 기준을 먼저 설정합니다.",
+    title: "판단 기준",
     body:
       "학사구조개편을 찬반 구도로 단순화하지 않고, 확정 근거·잠정 해석·미확보 데이터를 분리해 공개합니다."
   },
   {
     label: "범위",
-    title: "평가·보완·신설과 AI 시대 전략을 함께 검토합니다.",
+    title: "검토 범위",
     body:
       "계열제 평가에서는 효과·적성고사 폐지 대학·과거 사례를 검토합니다. 수요조사에서는 학생과 수험생의 선호를 확인하고, 전공운영 재설계와 전공신설에서는 실행 방안을 비교합니다. AI 시대 미래전략에서는 이 분석을 종합합니다."
   }
@@ -51,7 +51,7 @@ export default function Home() {
       <section className="source-correction-notice" aria-labelledby="source-correction-title">
         <div>
           <span className="kicker">자료 정정 안내</span>
-          <h2 id="source-correction-title">분석에 사용된 자료의 오류나 보완 자료를 알려주십시오.</h2>
+          <h2 id="source-correction-title">자료 오류·보완 의견 접수</h2>
           <p>
             이 자료는 현재 확보한 문서·공시·분석 결과를 바탕으로 작성되었습니다. 일부 값은 PDF 차트
             판독치이거나 추가 확인이 필요한 자료일 수 있습니다. 수치, 출처, 해석에 오류가 있거나
@@ -77,7 +77,7 @@ export default function Home() {
         <div className="home-flow-panel">
           <div>
             <span className="kicker">판단 흐름</span>
-            <h2 id="home-overview-title">홈은 다섯 상위 메뉴의 지도입니다.</h2>
+            <h2 id="home-overview-title">검토 절차와 상위 메뉴</h2>
             <p>
             계열제의 효과와 비교 대학·과거 사례를 검토한 뒤 수요조사로 학생 선호를 확인합니다. 이후 제도 보완과 전공신설을 비교하고 AI 시대의 교육 방향을 제시합니다.
               자유게시판에는 각 쟁점의 근거와 반론을 남길 수 있습니다.

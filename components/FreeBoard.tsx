@@ -120,7 +120,7 @@ export function FreeBoard() {
       <section className="board-section" id="participation">
         <div className="board-heading">
           <span className="kicker">자유게시판</span>
-          <h2>게시판 연결 정보가 필요합니다.</h2>
+          <h2>게시판 연결 정보 미설정</h2>
           <p>Supabase 환경변수를 설정하면 의견 작성과 목록 조회가 활성화됩니다.</p>
         </div>
       </section>
@@ -132,7 +132,7 @@ export function FreeBoard() {
       <div className="board-heading">
         <div>
           <span className="kicker">자유게시판</span>
-          <h2>의견의 근거를 함께 제시해 주십시오.</h2>
+          <h2>의견과 근거</h2>
           <p>
             의견은 공개 게시글로 등록됩니다. 개인정보, 비방, 확인되지 않은 개인 신상은 쓰지 않는 것을
             원칙으로 합니다.

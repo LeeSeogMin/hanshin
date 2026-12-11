@@ -6,7 +6,7 @@ export function ProcessSection() {
     <section className="process-section">
       <div className="section-heading">
         <span className="kicker">진행 구조</span>
-        <h2>자료 공개, 의견 수렴, 대안 비교 순으로 진행합니다.</h2>
+        <h2>자료 공개·의견 수렴·대안 비교</h2>
       </div>
       <div className="process-grid">
         {processSteps.map((step, index) => (
@@ -27,7 +27,7 @@ export function DiscussionSection() {
     <section className="discussion-section" id="participation">
       <div>
         <span className="kicker">의견수렴</span>
-        <h2>자유게시판에서 쟁점별 의견을 모읍니다.</h2>
+        <h2>쟁점별 의견 수렴</h2>
         <p>로그인 없이 작성하고 공개 목록에서 바로 확인할 수 있습니다.</p>
       </div>
       <a className="primary-link" href="/board">
