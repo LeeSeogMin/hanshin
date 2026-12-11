@@ -1,7 +1,6 @@
 import {
   sdidPlacebos,
   sdidSeries,
-  summaryEventLabels,
   summaryIndex,
   summaryMedian,
   summaryText as S,
@@ -9,13 +8,12 @@ import {
   summaryYears,
   trendSeries,
   trendYears,
-  type SummaryEventKind
 } from "@/lib/summaryData";
 
 const W = 1010;
 const H = 540;
 const LEFT = 56;
-const RIGHT = 800;
+const RIGHT = 770;
 const TOP = 96;
 const BOTTOM = 492;
 const Y_MIN = 40;
@@ -39,7 +37,7 @@ const endLabels = (() => {
     .map((it) => ({ ...it, y: yOf(it.value), labelY: yOf(it.value) }))
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < items.length; i += 1) {
-    if (items[i].labelY - items[i - 1].labelY < 15) items[i].labelY = items[i - 1].labelY + 15;
+    if (items[i].labelY - items[i - 1].labelY < 19) items[i].labelY = items[i - 1].labelY + 19;
   }
   return items;
 })();
@@ -50,18 +48,8 @@ const marks: { year: number; row: number; text: string; tone: string; end?: bool
   { year: 2025, row: 0, text: "2024~2026 다른 대학: 자율전공 추가", tone: "muted" }
 ];
 
-const gridYears = [2022, 2023, 2024, 2025, 2026];
-const gridRows = [...series].sort((a, b) => a.index[10] - b.index[10]);
 
-function toneOf(v: number) {
-  if (v < 70) return "t1";
-  if (v < 85) return "t2";
-  if (v < 100) return "t3";
-  if (v < 115) return "t4";
-  return "t5";
-}
 
-const kinds: SummaryEventKind[] = ["full", "reorg", "add", "essay"];
 
 // 그림 1·2 공용 눈금 (가로 2016~2026학년도)
 function makeScale(yMin: number, yMax: number) {
@@ -76,7 +64,7 @@ function makeScale(yMin: number, yMax: number) {
 function spreadLabels<T extends { value: number }>(items: T[], y: (v: number) => number) {
   const out = items.map((it) => ({ ...it, y: y(it.value), labelY: y(it.value) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < out.length; i += 1) {
-    if (out[i].labelY - out[i - 1].labelY < 15) out[i].labelY = out[i - 1].labelY + 15;
+    if (out[i].labelY - out[i - 1].labelY < 19) out[i].labelY = out[i - 1].labelY + 19;
   }
   const over = out.length ? out[out.length - 1].labelY - (BOTTOM + 6) : 0;
   if (over > 0) out.forEach((it) => (it.labelY -= over));
@@ -379,74 +367,6 @@ export function SummaryDetail() {
             <li key={p}>{p}</li>
           ))}
         </ul>
-      </section>
-
-      {/* 그림 4 */}
-      <section className="summary-sheet" aria-labelledby="summary-chart2">
-        <span className="kicker">{S.chart2.kicker}</span>
-        <h3 id="summary-chart2">{S.chart2.title}</h3>
-        <p className="summary-caption">{S.chart2.caption}</p>
-        <div className="summary-legend">
-          {kinds.map((k) => (
-            <span key={k} className={`summary-chip chip-${k}`}>
-              {summaryEventLabels[k]}
-            </span>
-          ))}
-          <span className="summary-scale">
-            지수
-            <i className="summary-cell-t1">70 미만</i>
-            <i className="summary-cell-t2">70~84</i>
-            <i className="summary-cell-t3">85~99</i>
-            <i className="summary-cell-t4">100~114</i>
-            <i className="summary-cell-t5">115 이상</i>
-          </span>
-        </div>
-        <div className="sim-table-wrap">
-          <table className="summary-grid">
-            <thead>
-              <tr>
-                <th>대학</th>
-                {gridYears.map((y) => (
-                  <th key={y}>
-                    {y}
-                    {y === 2022 ? <small>적성고사 폐지</small> : null}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {gridRows.map((u) => (
-                <tr key={u.name} className={u.name === "한신대" ? "summary-row-hs" : undefined}>
-                  <th scope="row">
-                    {u.name}
-                    {u.note ? <small>{u.note}</small> : null}
-                  </th>
-                  {gridYears.map((y) => {
-                    const v = u.index[y - 2016];
-                    return (
-                      <td key={y} className={`summary-cell-${toneOf(v)}`}>
-                        <strong>{Math.round(v)}</strong>
-                        {u.events
-                          .filter((e) => e.year === y)
-                          .map((e) => (
-                            <span key={e.text} className={`summary-chip chip-${e.kind}`}>
-                              {e.text}
-                            </span>
-                          ))}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <ul className="summary-points">
-          {S.chart2.points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-        <p className="summary-gaps">{S.chart2.gaps}</p>
       </section>
 
       <section className="eval-decisive summary-verdict">
