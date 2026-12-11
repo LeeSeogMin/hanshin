@@ -34,7 +34,7 @@ const hanshin = series[0];
 const endLabels = (() => {
   const items = [
     ...series.map((s) => ({ name: s.name, value: s.index[10], kind: s.name === "한신대" ? "hs" : "other" })),
-    { name: "11개 대학 중앙값", value: median[10], kind: "median" }
+    { name: "6개 대학 중앙값", value: median[10], kind: "median" }
   ]
     .map((it) => ({ ...it, y: yOf(it.value), labelY: yOf(it.value) }))
     .sort((a, b) => a.y - b.y);
@@ -45,7 +45,7 @@ const endLabels = (() => {
 })();
 
 const marks: { year: number; row: number; text: string; tone: string; end?: boolean }[] = [
-  { year: 2022, row: 0, text: "2022 적성고사 폐지(11개 대학 공통)", tone: "muted", end: true },
+  { year: 2022, row: 0, text: "2022 적성고사 폐지(6개 대학 공통)", tone: "muted", end: true },
   { year: 2023, row: 1, text: "2023 한신: 수시 448명 계열 모집", tone: "hs" },
   { year: 2025, row: 0, text: "2024~2026 다른 대학: 자율전공 추가", tone: "muted" }
 ];
@@ -305,7 +305,7 @@ export function SummaryDetail() {
         </ul>
       </section>
 
-      {/* 3부. 적성고사 폐지 11개 대학과 비교 */}
+      {/* 3부. 적성고사를 함께 폐지한 경기 남부 6개 대학과 비교 */}
       <h2 className="summary-part-title" id="part-aptitude">
         <b>3</b>
         {S.parts[2].label}
@@ -322,7 +322,7 @@ export function SummaryDetail() {
             className="summary-chart"
             viewBox={`0 0 ${W} ${H}`}
             role="img"
-            aria-label="2016~2026학년도 11개 대학 지원자 수 지수. 2026학년도 한신대 74, 11개 대학 중앙값 105."
+            aria-label="2016~2026학년도 경기 남부 6개 대학 지원자 수 지수. 2026학년도 한신대 74, 6개 대학 중앙값 102."
           >
             <rect x={xOf(2019) - 16} y={TOP} width={xOf(2020) - xOf(2019) + 32} height={BOTTOM - TOP} className="sc-base" />
             <text x={(xOf(2019) + xOf(2020)) / 2} y={BOTTOM - 8} textAnchor="middle" className="sc-note">
