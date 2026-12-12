@@ -5,7 +5,7 @@ export function MainHero() {
     <section className="hero" id="top">
       <div className="hero-inner">
         <div className="hero-copy">
-          <span className="kicker">교수회 공론용</span>
+          <p className="hero-attribution">이 자료는 공공인재빅데이터융합학에서 관련 논의 공론화를 위해 제시하는 참고자료로서 오류가 있을 수 있습니다.</p>
           <h1>한신대 학사구조개편 근거 검토</h1>
           <p>
             2023학년도 계열제 도입 이후 입학 경쟁률이 어떻게 변했는지(계열제 평가), 학생과 수험생이

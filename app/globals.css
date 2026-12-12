@@ -235,6 +235,12 @@ h1 {
   line-height: 1.72;
 }
 
+.hero-copy .hero-attribution {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
