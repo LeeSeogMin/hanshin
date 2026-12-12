@@ -140,7 +140,7 @@ export const demandSubItems = [
   }
 ];
 
-export type ImprovementSubKey = "incremental" | "stability" | "balance" | "multimajor";
+export type ImprovementSubKey = "incremental" | "stability" | "balance" | "multimajor" | "reform2027";
 
 export const improvementSubItems = [
   {
@@ -170,6 +170,13 @@ export const improvementSubItems = [
     label: "다전공 의무 이수 경로",
     description: "2025 신입생부터 시행 중(학칙 제33조⑦). 경로별 이수량과 안내 문구를 검토합니다.",
     icon: GraduationCap
+  },
+  {
+    key: "reform2027" as const,
+    href: "/improvement/reform2027",
+    label: "2027개편안",
+    description: "2026년 12월 3일 교육혁신포럼에서 발표한 검토용 1안·2안.",
+    icon: ClipboardCheck
   }
 ];
 

@@ -1,7 +1,9 @@
 import { BookOpen, TriangleAlert } from "lucide-react";
 import { gapsByMenu, improvementPage as I, menuBlockLabels, type ImprovementSubKey } from "@/lib/content";
 
-const titleByKey: Record<ImprovementSubKey, string> = {
+type ExistingImprovementSubKey = Exclude<ImprovementSubKey, "reform2027">;
+
+const titleByKey: Record<ExistingImprovementSubKey, string> = {
   incremental: I.incremental.title,
   stability: I.stability.title,
   balance: "쏠림을 막는 설계",
@@ -9,7 +11,7 @@ const titleByKey: Record<ImprovementSubKey, string> = {
 };
 
 type ImprovementDetailProps = {
-  activeKey: ImprovementSubKey;
+  activeKey: ExistingImprovementSubKey;
 };
 
 export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
