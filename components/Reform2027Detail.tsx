@@ -74,9 +74,9 @@ export function Reform2027Detail() {
       <section className="eval-story" aria-labelledby="reform-one-title">
         <span className="kicker">개편 1안</span>
         <h2 id="reform-one-title">단과대 트랙제</h2>
-        <p className="eval-lead">신학대학과 글로벌인문대학은 글로벌인문스쿨의 269명을 공동으로 사용합니다. 강조한 항목은 복원 텍스트에서 통합 트랙으로 표시한 전공 묶음입니다.</p>
+        <p className="eval-lead">신학대학과 글로벌인문대학은 글로벌인문스쿨의 269명을 공동으로 사용합니다. 강조한 항목은 발표 사진에 통합 트랙으로 표시된 전공입니다.</p>
         <ProposalTable rows={proposalOne} label="개편 1안" />
-        <p className="reform-note">미래교양대학의 자유전공스쿨(120명)과 국제학부(정원 외)는 별개의 모집단위입니다. 문예창작학은 복원 텍스트에 별도 굵은 테두리로 표시됐습니다. 신설A·신설B·신설C는 이름과 배분 인원이 정해지지 않은 표시입니다.</p>
+        <p className="reform-note">미래교양대학의 자유전공스쿨(120명)과 국제학부(정원 외)는 별개의 모집단위입니다. 발표 사진에서 문예창작학에는 별도의 굵은 테두리가 표시됐습니다. 신설A·신설B·신설C는 이름과 배분 인원이 정해지지 않은 표시입니다.</p>
       </section>
 
       <section className="eval-story" aria-labelledby="reform-two-title">
@@ -84,7 +84,7 @@ export function Reform2027Detail() {
         <h2 id="reform-two-title">계열자유전공·전공예약제 병행</h2>
         <p className="eval-lead">신학대학과 인문대학은 글로벌인문계열자유전공의 269명을 공동으로 사용합니다. 경영경제·휴먼서비스·사회과학은 사회대학에 속하며, 세 모집단위 정원의 합은 383명입니다.</p>
         <ProposalTable rows={proposalTwo} label="개편 2안" />
-        <p className="reform-note">각 정원에서 앞의 숫자는 계열자유전공, 뒤의 숫자는 전공예약제로 해석했습니다. ‘미융기교’와 ‘미영광홍’은 복원 텍스트의 약칭입니다. 자유전공의 ‘예체능계열’ 표기와 사회계열 뒤 별표(*)의 의미는 원본 사진으로 확인해야 합니다. 국제학부는 정원 외로 표시됐습니다.</p>
+        <p className="reform-note">각 정원에서 앞의 숫자는 계열자유전공, 뒤의 숫자는 전공예약제로 해석했습니다. ‘미융기교’와 ‘미영광홍’은 발표 사진의 약칭입니다. 자유전공의 ‘예체능계열’ 표기와 사회계열 뒤 별표(*)의 의미는 본부 자료로 확인해야 합니다. 국제학부는 정원 외로 표시됐습니다.</p>
       </section>
 
       <section className="eval-story" aria-labelledby="reform-two-admission-title">
@@ -106,7 +106,7 @@ export function Reform2027Detail() {
             </tbody>
           </table>
         </div>
-        <p className="reform-note">여섯 계열에서 전공예약제 비율은 527÷1,019=51.7%입니다. 전체 입학정원에서는 계열자유전공 492명(41.2%), 전공예약제 527명(44.2%), 광역 자유전공 120명(10.1%), 신설 가용 정원 54명(4.5%)입니다. 전공별 평균은 계열 예약 정원을 복원 텍스트의 전공 수로 나눈 값이며, 개별 전공의 예약 정원을 뜻하지 않습니다.</p>
+        <p className="reform-note">여섯 계열에서 전공예약제 비율은 527÷1,019=51.7%입니다. 전체 입학정원에서는 계열자유전공 492명(41.2%), 전공예약제 527명(44.2%), 광역 자유전공 120명(10.1%), 신설 가용 정원 54명(4.5%)입니다. 전공별 평균은 계열 예약 정원을 발표 사진에 나열된 전공 수로 나눈 값이며, 개별 전공의 예약 정원을 뜻하지 않습니다.</p>
       </section>
 
       <section className="eval-story" aria-labelledby="reform-two-social-title">
@@ -147,8 +147,7 @@ export function Reform2027Detail() {
       <section className="eval-story reform-source" aria-labelledby="reform-source-title">
         <span className="kicker">자료 범위</span>
         <h2 id="reform-source-title">출처와 확인 사항</h2>
-        <p>출처: 사용자가 제공한 2026년 12월 3일 교육혁신포럼 발표사진 복원 텍스트와 모집 방식·전공별 최소 예약 정원에 관한 추가 설명. 원본 사진을 확인하지 못해 표기와 배치를 대조하지 못했습니다. 모집 방식별 표와 비율은 제공된 수치를 바탕으로 계산했습니다.</p>
-        <p>복원 텍스트는 1안을 ‘20개 트랙’으로 설명하지만, 자유전공스쿨을 트랙 수에 포함하는지 확인되지 않았습니다. 따라서 트랙 개수는 제시하지 않습니다.</p>
+        <p>본부에서 관련 자료를 배포하지 않아 2026년 12월 3일 교육혁신포럼 발표 사진을 바탕으로 정리했습니다. 모집 방식과 세부 정원은 본부 자료로 추가 확인이 필요합니다.</p>
       </section>
     </section>
   );
