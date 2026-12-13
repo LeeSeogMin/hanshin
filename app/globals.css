@@ -2398,6 +2398,9 @@ h2 {
 .ov-verdict { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--teal-dark); background: var(--green-soft); font-size: 18px; line-height: 1.65; font-weight: 700; }
 .ov-verdict b { margin-right: 10px; color: var(--teal-dark); }
 .ov-figure { margin: 16px 0 4px; }
+.ov-note { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line, #ddd); border-radius: 8px; font-size: 16px; line-height: 1.65; }
+.ov-note b { margin-right: 10px; }
+.ov-group-row th { background: var(--green-soft); font-weight: 800; text-align: left; }
 .ov-more { margin: 16px 0 0; font-size: 16px; color: var(--muted); }
 .ov-more a { margin-left: 4px; color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .ov-figure figcaption { margin-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.5; }

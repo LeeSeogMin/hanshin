@@ -4,7 +4,8 @@ import { summaryText as S } from "@/lib/summaryData";
 import { RegionalTrend, SyntheticComparison, AptitudeComparison } from "@/components/EvaluationCharts";
 import { RecruitModeChart, RecruitModeTable } from "@/components/RecruitModeChart";
 import { CompositionChart, CompositionTable, FieldRatioTable } from "@/components/CompositionChart";
-import { fieldRatioPoints } from "@/lib/compositionData";
+import { fieldRatioPoints, majorUnitPoints } from "@/lib/compositionData";
+import { MajorUnitTable, majorUnitNote } from "@/components/MajorUnitTable";
 
 export function SummaryDetail() {
   return (
@@ -78,10 +79,21 @@ export function SummaryDetail() {
         {S.parts[4].label}
       </h2>
       <p className="summary-part-lead">
-        계열제는 인문사회 전공만으로는 지원자를 충분히 모으기 어렵다는 판단에서 시행됐습니다. 그래서 이 분석에서는 인문사회 전공의 경쟁력이 실제로 낮은지 검토했습니다. 먼저 한신의 계열별 경쟁률을 수도권 대학의 같은 계열과 비교하고, 이어서 학과 구성의 영향을 빼고도 한신 지원자가 기대보다 적은지 확인했습니다.
+        계열제는 인문사회 전공만으로는 지원자를 충분히 모으기 어렵다는 판단에서 시행됐습니다. 그래서 이 분석에서는 인문사회 전공의 경쟁력이 실제로 낮은지 검토했습니다. 먼저 계열 단위 전형을 빼고 전공 단위로 뽑는 전형만으로 한신의 인문사회·공학·자연과학 경쟁률을 비교했습니다. 이어서 한신의 계열별 경쟁률을 수도권 대학의 같은 계열과 비교하고, 학과 구성의 영향을 빼고도 한신 지원자가 기대보다 적은지 확인했습니다.
       </p>
-      <section className="summary-sheet" aria-labelledby="summary-field-ratio">
+      <section className="summary-sheet" aria-labelledby="summary-major-unit">
         <span className="kicker">표 5</span>
+        <h3 id="summary-major-unit">전공 단위 전형과 계열 단위 전형의 계열별 수시 경쟁률 (2022~2027학년도)</h3>
+        <p className="summary-caption">{majorUnitNote}</p>
+        <MajorUnitTable />
+        <ul className="summary-points">
+          {majorUnitPoints.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </section>
+      <section className="summary-sheet" aria-labelledby="summary-field-ratio">
+        <span className="kicker">표 6</span>
         <h3 id="summary-field-ratio">계열별 경쟁률: 한신대와 수도권 대학 (2022·2026학년도)</h3>
         <p className="summary-caption">
           경쟁률 = 정원내 지원자 ÷ 정원내 모집인원(대학알리미 학과별 신입생 충원 현황, 수시+정시). 계열은 대학알리미 표준분류를 따랐고, 자유전공은 표준분류의 광역계열입니다. 괄호 안은 한신의 모집인원입니다. 모집인원 32명인 예체능계열은 표에 넣지 않았습니다.

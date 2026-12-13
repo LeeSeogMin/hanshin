@@ -1,14 +1,12 @@
 import { RegionalTrend } from "@/components/EvaluationCharts";
 import { RecruitModeChart } from "@/components/RecruitModeChart";
-import { FieldRatioTable } from "@/components/CompositionChart";
+import { MajorUnitTable, majorUnitNote } from "@/components/MajorUnitTable";
 import {
   overviewClaims,
   overviewClaimTable,
   overviewConclusion,
   overviewHead as H,
   overviewChoiceRows,
-  overviewFutureAi,
-  overviewFutureAiNote,
   overviewFutureAvoid,
   overviewFutureDirections,
   overviewFutureLimit,
@@ -57,19 +55,18 @@ export function OverviewDetail() {
       <RegionalTrend />
       <section className="summary-sheet" aria-labelledby="overview-results">
         <span className="kicker">표 1</span>
-        <h3 id="overview-results">비교 기준별 결과와 한계</h3>
+        <h3 id="overview-results">비교 기준별 결과</h3>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table">
-            <caption className="sr-only">비교 기준별 한신대 입시 결과와 한계</caption>
+            <caption className="sr-only">비교 기준별 한신대 입시 결과</caption>
             <thead>
-              <tr><th scope="col">비교 기준</th><th scope="col">결과</th><th scope="col">한계</th></tr>
+              <tr><th scope="col">비교 기준</th><th scope="col">결과</th></tr>
             </thead>
             <tbody>
-              {overviewResults.map(([name, result, limit]) => (
+              {overviewResults.map(([name, result]) => (
                 <tr key={name}>
                   <th scope="row">{name}</th>
                   <td>{result}</td>
-                  <td>{limit}</td>
                 </tr>
               ))}
             </tbody>
@@ -88,12 +85,12 @@ export function OverviewDetail() {
       </h2>
       <section className="summary-sheet" aria-labelledby="overview-claim-table">
         <span className="kicker">표 2</span>
-        <h3 id="overview-claim-table">본부 주장별 판정</h3>
+        <h3 id="overview-claim-table">본부 주장별 검토 결과</h3>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table">
-            <caption className="sr-only">본부 주장별 판정과 핵심 수치</caption>
+            <caption className="sr-only">본부 주장별 검토 결과와 핵심 수치</caption>
             <thead>
-              <tr><th scope="col">본부 주장</th><th scope="col">판정</th><th scope="col">핵심 수치</th></tr>
+              <tr><th scope="col">본부 주장</th><th scope="col">검토 결과</th><th scope="col">핵심 수치</th></tr>
             </thead>
             <tbody>
               {overviewClaimTable.map((r, i) => (
@@ -114,7 +111,7 @@ export function OverviewDetail() {
           <span className="kicker">본부 주장 {i + 1}</span>
           <h3 id={c.id}>「{c.claim}」</h3>
           <p className="ov-verdict">
-            <b>판정</b>
+            <b>검토 결과</b>
             {c.verdict}
           </p>
           {c.visual === "recruit" && (
@@ -123,10 +120,11 @@ export function OverviewDetail() {
               <RecruitModeChart />
             </figure>
           )}
-          {c.visual === "field" && (
+          {c.visual === "major" && (
             <figure className="ov-figure">
-              <figcaption>계열별 정원내 경쟁률: 한신대와 수도권 대학 (대학알리미 표준분류, 괄호 안은 한신 모집인원)</figcaption>
-              <FieldRatioTable />
+              <figcaption>한신대 수시 경쟁률: 전공 단위 전형과 계열 단위 전형의 계열별 비교 (2022~2027학년도, 진학어플라이 최종 경쟁률)</figcaption>
+              <MajorUnitTable />
+              <p className="summary-caption">{majorUnitNote}</p>
             </figure>
           )}
           {c.visual === "choice" && (
@@ -174,7 +172,7 @@ export function OverviewDetail() {
           )}
           <div className="ov-cols">
             <div>
-              <h4>확인한 자료</h4>
+              <h4>{c.factsTitle ?? "확인한 자료"}</h4>
               <ul>
                 {c.facts.map((t) => (
                   <li key={t}>{t}</li>
@@ -182,7 +180,7 @@ export function OverviewDetail() {
               </ul>
             </div>
             <div>
-              <h4>본부 주장을 뒷받침하는 사실과 한계</h4>
+              <h4>{c.counterTitle ?? "본부 주장을 뒷받침하는 사실과 한계"}</h4>
               <ul>
                 {c.counter.map((t) => (
                   <li key={t}>{t}</li>
@@ -190,6 +188,12 @@ export function OverviewDetail() {
               </ul>
             </div>
           </div>
+          {c.note && (
+            <p className="ov-note">
+              <b>참고사항</b>
+              {c.note}
+            </p>
+          )}
           <p className="ov-more">
             자세한 내용은 여기를 참조 바랍니다 → <a href={c.href}>{c.linkLabel}</a>
           </p>
@@ -225,30 +229,8 @@ export function OverviewDetail() {
           {overviewFutureLimit}
         </p>
       </section>
-      <section className="summary-sheet" aria-labelledby="overview-future-ai">
-        <span className="kicker">표 4</span>
-        <h3 id="overview-future-ai">AI 단위의 수시 경쟁률 (진학사 최종 집계)</h3>
-        <div className="sim-table-wrap">
-          <table className="sim-table reform-table rm-table">
-            <caption className="sr-only">AI 단위와 정원내 수시 전체의 경쟁률, 2026·2027학년도</caption>
-            <thead>
-              <tr><th scope="col">모집 단위</th><th scope="col">2026학년도</th><th scope="col">2027학년도</th></tr>
-            </thead>
-            <tbody>
-              {overviewFutureAi.map((r) => (
-                <tr key={r.unit} className={r.unit === "정원내 수시 전체" ? "row-best" : undefined}>
-                  <th scope="row">{r.unit}</th>
-                  <td>{r.y26}</td>
-                  <td>{r.y27}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="summary-caption">{overviewFutureAiNote}</p>
-      </section>
       <section className="summary-sheet" aria-labelledby="overview-future-avoid">
-        <span className="kicker">표 5</span>
+        <span className="kicker">표 4</span>
         <h3 id="overview-future-avoid">근거가 부족한 개편안</h3>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table">

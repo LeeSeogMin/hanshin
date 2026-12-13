@@ -62,14 +62,14 @@ export function Reform2027Detail() {
 
       <section className="eval-story" aria-labelledby="reform-review-direction-title">
         <span className="kicker">검토 결과 · 잠정</span>
-        <h2 id="reform-review-direction-title">구성요소별 판정</h2>
+        <h2 id="reform-review-direction-title">구성요소별 검토 결과</h2>
         <p className="eval-lead">
           개편안을 여덟 구성요소로 나누어 계열제 평가 등 기존 분석과 대조했습니다. 근거가 없거나 부족한 구성요소가 넷, 기존 분석과 맞거나
-          충돌하지 않는 구성요소가 둘, 현행과 같은 구성요소가 하나, 판정할 수 없는 구성요소가 하나입니다. 근거는 아래 그래프와 표에 있습니다.
+          충돌하지 않는 구성요소가 둘, 현행과 같은 구성요소가 하나, 확인할 수 없는 구성요소가 하나입니다. 근거는 아래 그래프와 표에 있습니다.
         </p>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table reform-review-table">
-            <thead><tr><th scope="col">구성요소</th><th scope="col">판정</th><th scope="col">근거</th></tr></thead>
+            <thead><tr><th scope="col">구성요소</th><th scope="col">검토 결과</th><th scope="col">근거</th></tr></thead>
             <tbody>
               {reviewDirection.map(([item, verdict, reason]) => (
                 <tr key={item}><th scope="row">{item}</th><td>{verdict}</td><td>{reason}</td></tr>
@@ -126,7 +126,7 @@ export function Reform2027Detail() {
       </section>
 
       <section className="eval-story" aria-labelledby="reform-gyeyeol-title">
-        <span className="kicker">근거 ① · 1안 판정</span>
+        <span className="kicker">근거 ① · 1안 검토</span>
         <h2 id="reform-gyeyeol-title">계열 모집은 목적을 달성했는가</h2>
         <p className="eval-lead">
           계열제의 목적은 인기·비인기 전공을 한 모집 단위에 섞어 전체 경쟁률을 높이는 것입니다. 2023학년도 이후 계열 단위 전형의 경쟁률은
@@ -140,7 +140,7 @@ export function Reform2027Detail() {
       </section>
 
       <section className="eval-story" aria-labelledby="reform-stem-title">
-        <span className="kicker">근거 ② · AI 정원 판정</span>
+        <span className="kicker">근거 ② · AI 정원 검토</span>
         <h2 id="reform-stem-title">이공계·인문사회 입학정원의 변화와 개편안</h2>
         <p className="eval-lead">
           2018학년도 이후 이공계 정원은 298~330명에서 움직였고, 인문사회 정원은 827명에서 716명으로 111명 줄었습니다. 인문사회 정원이 줄어든
@@ -175,7 +175,7 @@ export function Reform2027Detail() {
       </section>
 
       <section className="eval-story" aria-labelledby="reform-review-timing-title">
-        <span className="kicker">근거 ③ · 시기 판정</span>
+        <span className="kicker">근거 ③ · 시기 검토</span>
         <h2 id="reform-review-timing-title">지금 전면 개편을 확정할 근거가 부족합니다</h2>
         <ul className="summary-points">
           {reviewTiming.map((item) => <li key={item}>{item}</li>)}
@@ -207,7 +207,7 @@ export function Reform2027Detail() {
         </Fold>
         <p className="reform-note">
           {reviewGaps} 개편안 원문이 공개되지 않아 교육혁신포럼 발표 내용을 바탕으로 정리했으며, 이 검토는 잠정입니다. 개편안 원문, 정부 사업
-          공고문, 전공별 재학 지속 자료가 확보되면 다시 판정합니다.
+          공고문, 전공별 재학 지속 자료가 확보되면 다시 검토합니다.
         </p>
       </section>
     </section>

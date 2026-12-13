@@ -104,13 +104,13 @@ export function FutureDetail() {
         <span className="kicker">{O.kicker}</span>
         <h2>{O.title}</h2>
         <Prose className="eval-lead" text={O.lead} />
-        <Fold title="의견별 판정표 보기">
+        <Fold title="의견별 검토표 보기">
         <div className="sim-table-wrap">
           <table className="sim-table aptitude-options">
             <thead>
               <tr>
                 <th>의견</th>
-                <th>판정</th>
+                <th>검토 결과</th>
                 <th>검토</th>
               </tr>
             </thead>
