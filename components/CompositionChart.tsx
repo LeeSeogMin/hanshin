@@ -1,4 +1,4 @@
-import { compositionMedian, compositionRows, fieldRatioRows } from "@/lib/compositionData";
+import { compositionMedian, compositionMethodRows, compositionRows, fieldRatioRows } from "@/lib/compositionData";
 
 const W = 900;
 const ROW = 34;
@@ -18,7 +18,7 @@ export function CompositionChart() {
         className="summary-chart cc-chart"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="적성고사 폐지 8개 대학의 2026학년도 실제 지원자와 계열 구성으로 계산한 기대 지원자의 차이. 한신대 −16.2%로 8개 대학 중 둘째로 낮고, 중앙값은 +11.6%."
+        aria-label="적성고사 폐지 8개 대학의 2026학년도 실제 지원자와 계열 구성으로 계산한 기대 지원자의 차이. 한신대 −16.2%로 8개 대학 중 둘째로 낮고, 중앙값은 +11.6%. 경쟁률 변화율 방식."
       >
         {[-40, -20, 0, 20, 40].map((v) => (
           <g key={v}>
@@ -71,6 +71,28 @@ export function CompositionTable() {
               <td>{r.expected.toLocaleString()}</td>
               <td>{r.actual.toLocaleString()}</td>
               <td>{fmt(r.gap)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function CompositionMethodTable() {
+  return (
+    <div className="sim-table-wrap">
+      <table className="sim-table reform-table rm-table">
+        <caption className="sr-only">계산 방식별 기대 지원자 대비 2026학년도 실제 지원자의 차이</caption>
+        <thead>
+          <tr><th scope="col">대학</th><th scope="col">경쟁률 변화율 방식</th><th scope="col">지원자 수 변화율 방식</th></tr>
+        </thead>
+        <tbody>
+          {compositionMethodRows.map((r) => (
+            <tr key={r.name} className={r.name === "한신대" ? "row-best" : undefined}>
+              <th scope="row">{r.name}</th>
+              <td>{fmt(r.byRatio)}</td>
+              <td>{fmt(r.byApps)}</td>
             </tr>
           ))}
         </tbody>

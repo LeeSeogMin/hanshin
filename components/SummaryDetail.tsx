@@ -3,7 +3,7 @@ import { Fold } from "@/components/Fold";
 import { summaryText as S } from "@/lib/summaryData";
 import { RegionalTrend, SyntheticComparison, AptitudeComparison } from "@/components/EvaluationCharts";
 import { RecruitModeChart, RecruitModeTable } from "@/components/RecruitModeChart";
-import { CompositionChart, CompositionTable, FieldRatioTable } from "@/components/CompositionChart";
+import { CompositionChart, CompositionMethodTable, CompositionTable, FieldRatioTable } from "@/components/CompositionChart";
 import { fieldRatioPoints, majorUnitPoints } from "@/lib/compositionData";
 import { MajorUnitTable, majorUnitNote } from "@/components/MajorUnitTable";
 
@@ -107,7 +107,7 @@ export function SummaryDetail() {
       </section>
       <section className="summary-sheet" aria-labelledby="summary-composition">
         <span className="kicker">그림 5</span>
-        <h3 id="summary-composition">학과 구성을 감안한 기대 지원자 대비 2026학년도 실제 지원자 (적성고사 폐지 8개 대학)</h3>
+        <h3 id="summary-composition">학과 구성을 감안한 기대 지원자 대비 2026학년도 실제 지원자 (적성고사 폐지 8개 대학, 경쟁률 변화율 방식)</h3>
         <div className="prose-outline summary-caption">
           <p className="po-head">통제 방법: 같은 학과 구성의 대학이 수도권 평균만큼 움직였다면 지원자가 몇 명일지 계산해 실제와 비교합니다.</p>
           <ul>
@@ -120,9 +120,12 @@ export function SummaryDetail() {
         <Fold title="표로 보기 (2022 지원자 · 기대 · 실제)">
           <CompositionTable />
         </Fold>
+        <Fold title="두 계산 방식 비교 (기대 대비 실제)">
+          <CompositionMethodTable />
+        </Fold>
         <ul className="summary-points">
-          <li>한신의 2026학년도 기대 지원자는 10,179명이고 실제는 8,529명으로, 기대보다 16.2% 적습니다. 8개 대학 중 둘째로 낮고, 중앙값은 +11.6%입니다.</li>
-          <li>인문사회 비중으로 설명되는 몫을 빼도 설명되지 않는 부진이 남습니다. 그래서 「인문사회 단대가 주원인」이라는 설명은 약한 후보로 봅니다.</li>
+          <li>경쟁률 변화로 계산하면 한신의 2026학년도 기대 지원자는 10,179명이고 실제는 8,529명으로, 기대보다 16.2% 적습니다. 8개 대학 중 둘째로 낮고, 중앙값은 +11.6%입니다.</li>
+          <li>다만 수도권 인문사회 경쟁률 상승에는 정원 감축(2022→2026학년도 모집 −15.4%, 지원자 +4.2%)의 몫이 큽니다. 지원자 수 변화로 다시 계산하면 한신은 기대(8,398명)보다 1.6% 많고 8개 대학 중 셋째로 낮습니다. 어느 방식에서도 한신은 하위권이지만, 계열 구성으로 설명되지 않는 부진의 크기는 방식에 따라 −16.2%에서 +1.6%까지 달라집니다.</li>
           <li>다만 계열 평균 변화를 쓰므로 같은 계열 안의 학과별 수요 차이는 반영하지 못했습니다. 이 계산으로는 남은 차이의 크기만 확인했고, 원인을 정하려면 학과 단위 지원 자료를 따로 확인해야 합니다.</li>
         </ul>
       </section>

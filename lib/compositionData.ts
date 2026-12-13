@@ -14,6 +14,19 @@ export const compositionRows = [
 // 8개교 중앙값 = (수원대 6.40 + 평택대 16.76) ÷ 2
 export const compositionMedian = 11.6;
 
+// 계산 방식 비교(민감도). 원천: scripts/composition_control_applicants_2026.py → docs/입시결과분석/구성통제_방식비교_2022-2026_결과.json
+// 경쟁률 방식 = 수도권 같은 계열 경쟁률 변화율 × 모집인원 변화, 지원자 수 방식 = 수도권 같은 계열 지원자 수 변화율.
+export const compositionMethodRows = [
+  { name: "고려대 세종", byRatio: -29.9, byApps: -4.7 },
+  { name: "을지대", byRatio: -3.1, byApps: -4.3 },
+  { name: "한신대", byRatio: -16.2, byApps: 1.6 },
+  { name: "수원대", byRatio: 6.4, byApps: 16.4 },
+  { name: "평택대", byRatio: 16.7, byApps: 39.1 },
+  { name: "한국공학대", byRatio: 25.9, byApps: 41.0 },
+  { name: "가천대", byRatio: 37.3, byApps: 47.4 },
+  { name: "성결대", byRatio: 45.8, byApps: 56.9 }
+];
+
 // 계열별 정원내 경쟁률(지원자 ÷ 모집인원), 한신대와 수도권 대학교, 2022·2026학년도.
 // 대학알리미 표준분류 대계열을 따른다. 자유전공 = 광역계열.
 // 원천: scripts/major_field_ratio_2022_2026.py → docs/입시결과분석/계열별경쟁률_한신_수도권_2022-2026_결과.json
