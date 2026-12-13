@@ -3,6 +3,7 @@ import { Fold } from "@/components/Fold";
 import { summaryText as S } from "@/lib/summaryData";
 import { RegionalTrend, SyntheticComparison, AptitudeComparison } from "@/components/EvaluationCharts";
 import { RecruitModeChart, RecruitModeTable } from "@/components/RecruitModeChart";
+import { CompositionChart, CompositionTable } from "@/components/CompositionChart";
 
 export function SummaryDetail() {
   return (
@@ -67,6 +68,36 @@ export function SummaryDetail() {
           <li>같은 4개 전형을 계열 단위로 바꾼 2023학년도에 경쟁률이 7.70에서 4.85로 내려갔고, 같은 해 전공 단위 전형은 5.52에서 5.96으로 올랐습니다.</li>
           <li>2023~2027학년도 5년 동안 해마다 계열 단위 전형의 경쟁률이 전공 단위 전형보다 낮았습니다(차이 −0.46 ~ −3.08).</li>
           <li>섞어서 전체 경쟁률을 높인다는 목적을 달성했다는 근거는 없습니다. 다만 두 묶음은 전형 방법·지원 자격이 다르고 복수지원이 허용되어, 계열 모집이 경쟁률을 낮췄다는 인과는 판정하지 않습니다.</li>
+        </ul>
+      </section>
+
+      {/* 5부. 계열 구성 통제 후 지원자 차이 */}
+      <h2 className="summary-part-title" id="part-composition">
+        <b>5</b>
+        {S.parts[4].label}
+      </h2>
+      <p className="summary-part-lead">
+        한신은 정원의 약 7할이 인문사회여서, 인문사회 지원이 줄어든 시장 변화 때문에 덜 회복했을 수 있습니다. 그래서 학과 구성의 영향을 빼고도 한신이 덜 회복했는지 확인했습니다.
+      </p>
+      <section className="summary-sheet" aria-labelledby="summary-composition">
+        <span className="kicker">그림 5</span>
+        <h3 id="summary-composition">학과 구성을 감안한 기대 지원자 대비 2026학년도 실제 지원자 (적성고사 폐지 11개 대학)</h3>
+        <div className="prose-outline summary-caption">
+          <p className="po-head">통제 방법: 같은 학과 구성의 대학이 수도권 평균만큼 움직였다면 지원자가 몇 명일지 계산해 실제와 비교합니다.</p>
+          <ul>
+            <li className="po-sub">2022학년도 각 대학 지원자를 계열(대학알리미 표준분류)별로 나눕니다.</li>
+            <li className="po-sub">수도권 대학 전체에서 같은 계열의 경쟁률이 2022→2026학년도에 변한 비율을 곱해 더하고, 대학의 모집인원 변화를 반영합니다.</li>
+            <li className="po-sub">그 값이 2026학년도 기대 지원자이고, 막대는 (실제 ÷ 기대 − 1)입니다.</li>
+          </ul>
+        </div>
+        <CompositionChart />
+        <Fold title="표로 보기 (2022 지원자 · 기대 · 실제)">
+          <CompositionTable />
+        </Fold>
+        <ul className="summary-points">
+          <li>한신의 2026학년도 기대 지원자는 10,179명이고 실제는 8,529명으로, 기대보다 16.2% 적습니다. 11개 대학 중 둘째로 낮고, 중앙값은 +6.4%입니다.</li>
+          <li>인문사회 비중으로 설명되는 몫을 빼도 설명되지 않는 부진이 남습니다. 그래서 「인문사회 단대가 주원인」이라는 설명은 약한 후보로 봅니다.</li>
+          <li>다만 계열 평균 변화를 쓰므로 같은 계열 안의 학과별 수요 차이는 반영하지 못하고, 남은 차이가 무엇 때문인지는 이 계산으로 알 수 없습니다.</li>
         </ul>
       </section>
 

@@ -2438,3 +2438,14 @@ h2 {
 .prose-outline li.po-sub::before { content: "○"; position: absolute; left: 0; color: var(--teal-dark); font-size: 0.85em; top: 0.12em; }
 .prose-outline li.po-note { color: var(--muted); }
 .prose-outline li.po-note::before { content: "–"; position: absolute; left: 0.15em; color: var(--muted); }
+
+/* 계열 구성 통제 막대그래프 */
+.cc-zero { stroke: var(--muted); stroke-width: 1.4; }
+.cc-median { stroke: var(--teal-dark); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.cc-label { fill: var(--ink); font-size: 16px; }
+.cc-label-hs { fill: var(--rose); font-weight: 800; }
+.cc-bar-neg { fill: #c9b9b4; }
+.cc-bar-pos { fill: #a9c9c1; }
+.cc-bar-hs { fill: var(--rose); }
+.cc-val { fill: var(--muted); font-size: 15px; font-weight: 700; }
+.cc-val-hs { fill: var(--rose); font-weight: 800; }

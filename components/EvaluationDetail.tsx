@@ -1,5 +1,6 @@
 import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
+import { RegionalTrend, SyntheticComparison, AptitudeComparison } from "@/components/EvaluationCharts";
 import Image from "next/image";
 import { FileSearch, FlaskConical, TriangleAlert } from "lucide-react";
 import { cardEvidenceByMenu, evaluationPage as E, sections } from "@/lib/content";
@@ -51,6 +52,9 @@ export function EvaluationDetail() {
         <span className="kicker">{E.peers.kicker}</span>
         <h2 id="eval-peers-title">{E.peers.title}</h2>
         <Prose className="eval-lead" text={E.peers.lead} />
+        <Fold title="2016~2026학년도 경쟁률 추이와 경기·전국 평균">
+          <RegionalTrend />
+        </Fold>
         <div className="sim-table-wrap">
           <table className="sim-table">
             <thead>
@@ -74,6 +78,7 @@ export function EvaluationDetail() {
           </table>
         </div>
         <Fold title={`${E.peers.findingsTitle} · 주의 사항`}>
+          <p>입지와 모집 규모만으로는 한신의 낮은 경쟁률을 설명하기 어렵습니다. 대학별 학령인구 변화와 재정 여건은 비교하지 못했습니다.</p>
         <ol className="eval-logic-steps">
           {E.peers.findings.map((f, fi) => (
             <li className="eval-logic-step" key={fi}>
@@ -130,6 +135,9 @@ export function EvaluationDetail() {
           ))}
         </div>
 
+        <Fold title="연도별 경쟁률과 도입 연도를 달리 가정한 결과">
+          <SyntheticComparison />
+        </Fold>
         <Fold title="해석 카드와 근거">
         <div className="content-grid">
           {detail.cards.map((card, ci) => {
@@ -171,6 +179,10 @@ export function EvaluationDetail() {
         </div>
         </Fold>
       </section>
+
+      <Fold title="적성고사를 함께 폐지한 경기 남부 6개 대학의 지원자 변화">
+        <AptitudeComparison />
+      </Fold>
 
       {/* 4. 한신·평택 쉬운 비교 (접기) — 아래 3단 논리의 그림 근거 */}
       <details className="fold-block eval-story-fold">
