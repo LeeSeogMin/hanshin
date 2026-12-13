@@ -1,6 +1,6 @@
 import {
   proposalComparison, proposalOne, proposalQuota, proposalTwo, proposalTwoAdmission,
-  reviewDirection, reviewExternal, reviewGaps, reviewQuotaDiff, reviewRisks, reviewStops, reviewTiming,
+  reviewDirection, reviewExternal, reviewGyeyeolPooled, reviewGyeyeolTrend, reviewGaps, reviewQuotaDiff, reviewRisks, reviewStops, reviewTiming,
   type ReformRow
 } from "@/lib/reform2027Data";
 
@@ -60,12 +60,12 @@ export function Reform2027Detail() {
         <span className="kicker">안별 차이</span>
         <h2 id="reform-compare-title">1안·2안 비교</h2>
         <p className="eval-lead">
-          1안은 단과대학별 스쿨과 일부 통합 트랙을 두고, 2안은 사회대학으로 세 분야를 통합한 뒤
-          계열자유전공과 전공예약제를 병행합니다. 두 안의 기존 모집정원과 신설 가용 정원은 같습니다.
+          1안은 단과대학별 스쿨 단위로 모두 계열 모집하는 완전 계열제이고, 일부 전공을 통합 트랙으로 묶습니다. 2안은 모집
+          방식은 현행처럼 계열자유전공과 전공예약제를 병행하고, 경영경제·휴먼서비스·사회과학을 사회대학으로 묶는 등 단과대학을 재편합니다. 두 안의 기존 모집정원과 신설 가용 정원은 같습니다.
         </p>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table reform-compare-table">
-            <thead><tr><th scope="col">구분</th><th scope="col">1안: 단과대 트랙제</th><th scope="col">2안: 혼합형 모집</th></tr></thead>
+            <thead><tr><th scope="col">구분</th><th scope="col">1안: 완전 계열제</th><th scope="col">2안: 현행 모집 유지·단과대학 재편</th></tr></thead>
             <tbody>
               {proposalComparison.map(([item, first, second]) => (
                 <tr key={item}><th scope="row">{item}</th><td>{first}</td><td>{second}</td></tr>
@@ -77,7 +77,7 @@ export function Reform2027Detail() {
 
       <section className="eval-story" aria-labelledby="reform-one-title">
         <span className="kicker">개편 1안</span>
-        <h2 id="reform-one-title">단과대 트랙제</h2>
+        <h2 id="reform-one-title">완전 계열제(스쿨 단위 모집)</h2>
         <p className="eval-lead">신학대학과 글로벌인문대학은 글로벌인문스쿨의 269명을 공동으로 사용합니다. 강조한 항목은 발표 사진에 통합 트랙으로 표시된 전공입니다.</p>
         <ProposalTable rows={proposalOne} label="개편 1안" />
         <p className="reform-note">미래교양대학의 자유전공스쿨(120명)과 국제학부(정원 외)는 별개의 모집단위입니다. 발표 사진에서 문예창작학에는 별도의 굵은 테두리가 표시됐습니다. 발표 사진의 신설A·신설B·신설C는 이름과 배분 인원이 정해지지 않아 위 표에 넣지 않았습니다(신설 가용 정원 54명).</p>
@@ -85,7 +85,7 @@ export function Reform2027Detail() {
 
       <section className="eval-story" aria-labelledby="reform-two-title">
         <span className="kicker">개편 2안</span>
-        <h2 id="reform-two-title">계열자유전공·전공예약제 병행</h2>
+        <h2 id="reform-two-title">현행 모집 방식 유지·단과대학 재편</h2>
         <p className="eval-lead">신학대학과 인문대학은 글로벌인문계열자유전공의 269명을 공동으로 사용합니다. 경영경제·휴먼서비스·사회과학은 사회대학에 속하며, 세 모집단위 정원의 합은 383명입니다.</p>
         <ProposalTable rows={proposalTwo} label="개편 2안" />
         <p className="reform-note">각 정원에서 앞의 숫자는 계열자유전공, 뒤의 숫자는 전공예약제로 해석했습니다. ‘미융기교’와 ‘미영광홍’은 발표 사진의 약칭입니다. 자유전공의 ‘예체능계열’ 표기와 사회계열 뒤 별표(*)의 의미는 본부 자료로 확인해야 합니다. 국제학부는 정원 외로 표시됐습니다.</p>
@@ -148,6 +148,59 @@ export function Reform2027Detail() {
         <p className="reform-note">비율은 총 입학정원 1,193명을 분모로 계산한 뒤 소수 첫째 자리에서 반올림한 값입니다. 공동 정원 269명은 한 번만 합산했습니다.</p>
       </section>
 
+      <section className="eval-story" aria-labelledby="reform-gyeyeol-title">
+        <span className="kicker">타당성 검토 · 기초 자료</span>
+        <h2 id="reform-gyeyeol-title">계열 모집은 목적을 달성했는가</h2>
+        <p className="eval-lead">
+          계열제의 목적은 인기 전공과 비인기 전공을 한 모집 단위에 섞어 전체 경쟁률을 높이는 것입니다. 1안은 이 방식을
+          전 정원으로 넓히므로, 2023학년도 이후 계열 단위로 뽑은 전형과 전공 단위로 뽑은 전형의 경쟁률을 비교했습니다.
+        </p>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table reform-review-table">
+            <caption className="sr-only">수시 전형 묶음별 경쟁률, 2022~2027학년도</caption>
+            <thead><tr><th scope="col">학년도</th><th scope="col">계열 단위 전형</th><th scope="col">전공 단위 전형</th><th scope="col">자유전공학부</th><th scope="col">차이(계열 − 전공)</th></tr></thead>
+            <tbody>
+              {reviewGyeyeolTrend.map(([year, g, m, f, d]) => (
+                <tr key={year}><th scope="row">{year}</th><td>{g}</td><td>{m}</td><td>{f}</td><td>{d}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="reform-note">
+          경쟁률은 진학어플라이 최종 경쟁률의 지원 건수를 모집인원으로 나눈 값입니다(수시, 정원외 3종 제외, 전공 단위 쪽에 체육실기 포함). 2022학년도
+          값은 2023학년도에 계열 단위로 바뀐 4개 전형(학생부교과Ⅰ·Ⅱ, 사회배려자, 국가보훈)의 전환 전 값입니다.
+        </p>
+        <ul className="summary-points">
+          <li>같은 4개 전형을 계열 단위로 바꾼 2023학년도에 경쟁률이 7.70에서 4.85로 내려갔습니다. 같은 해 전공 단위 전형은 5.52에서 5.96으로 올랐습니다.</li>
+          <li>2023~2027학년도 5년 동안 해마다 계열 단위 전형의 경쟁률이 전공 단위 전형보다 낮았습니다.</li>
+          <li>비인기 전공도 배정 단계에서 채워지지 않았습니다. 2026학년도 전공 배정에서 신학은 입학정원 45명에 14명, 독일어문화학은 26명에 16명이 배정됐습니다(그림 판독치).</li>
+        </ul>
+        <h3 className="reform-sub">같은 해 안의 대조: 여러 전공을 묶은 계열 대 전공 하나뿐인 단위</h3>
+        <p className="eval-lead">
+          2026·2027학년도에는 경영·미디어·AI·SW·AI시스템반도체가 계열모집 전형에서도 전공 하나만 담고 있습니다. 이 네 단위와
+          여러 전공을 묶은 다섯 계열에서 각각 계열모집 전형 경쟁률을 전공모집 전형 경쟁률로 나눴습니다. 묶음 쪽 값이 더 작으면,
+          전공을 섞은 모집 단위가 지원을 덜 받았다는 뜻입니다.
+        </p>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table reform-review-table">
+            <thead><tr><th scope="col">학년도</th><th scope="col">여러 전공을 묶은 5개 계열</th><th scope="col">전공 하나뿐인 4개 단위</th></tr></thead>
+            <tbody>
+              {reviewGyeyeolPooled.map(([year, pooled, single]) => (
+                <tr key={year}><th scope="row">{year}</th><td>{pooled}</td><td>{single}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="reform-note">
+          2026학년도에는 두 묶음의 값이 비슷했고, 2027학년도에는 묶은 계열의 값이 0.44로 훨씬 작았습니다. 두 해 자료이고 단위 수가 적습니다.
+        </p>
+        <p className="eval-lead">
+          <strong>판정(잠정): 섞어서 전체 경쟁률을 높인다는 목적을 달성했다는 근거는 없습니다.</strong> 다만 두 전형 묶음은
+          전형 방법과 지원 자격이 다르고 복수지원이 허용되며, 2024학년도에 신설한 논술이 전공 단위 쪽에 들어갔습니다. 그래서
+          계열 모집이 경쟁률을 낮췄다는 인과는 판정하지 않습니다. 판정을 가르려면 전형 간 중복지원 교차표가 필요합니다.
+        </p>
+      </section>
+
       <section className="eval-story" aria-labelledby="reform-review-timing-title">
         <span className="kicker">타당성 검토 ① · 잠정</span>
         <h2 id="reform-review-timing-title">시기: 지금 전면 개편을 확정할 근거가 부족합니다</h2>
@@ -164,8 +217,8 @@ export function Reform2027Detail() {
         <span className="kicker">타당성 검토 ② · 잠정</span>
         <h2 id="reform-review-direction-title">방향: 구성요소별 판정</h2>
         <p className="eval-lead">
-          개편안을 여섯 구성요소로 나누어 이 사이트의 기존 분석과 대조했습니다. 두 가지는 기존 분석과 맞고,
-          한 가지는 판정할 수 없으며, 세 가지는 근거가 부족합니다.
+          개편안을 여섯 구성요소로 나누어 이 사이트의 기존 분석과 대조했습니다. 두 가지는 기존 분석과 맞고, 한
+          가지는 현행과 같으며, 한 가지는 판정할 수 없고, 세 가지는 근거가 없거나 부족합니다.
         </p>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table reform-review-table">
