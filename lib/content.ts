@@ -150,7 +150,7 @@ export const demandSubItems = [
   {
     key: "values" as const,
     href: "/demand/values",
-    label: "선호와 미래",
+    label: "학과 이기주의",
     description: "학생의 현재 선호와 대학의 장기 역할, 한신대의 조건.",
     icon: Scale
   }
@@ -485,7 +485,7 @@ export const aptitudePage = {
 // ── 선호와 미래 · 네 가치의 충돌 (2026-12-10). ValuesDetail.tsx가 사용. ──
 // 원천: 사용자 제공 검토 의견(학제개편 가치 충돌 분석·AI 시대 학제개편 의견 4개 항) + docs/성명서검토/성명서v4_AI시대의견_검토_v1.md 판정
 export const valuesPage = {
-  eyebrow: "수요 · 선호와 미래",
+  eyebrow: "수요 · 학과 이기주의",
   hero: {
     headline: "학생의 현재 선호와 대학의 장기 역할",
     headlineSub:
