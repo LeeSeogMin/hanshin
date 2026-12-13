@@ -134,8 +134,8 @@ export function Reform2027Detail() {
         </p>
         <RecruitModeChart />
         <p className="reform-note">
-          수시, 진학어플라이 최종 경쟁률(지원 건수 ÷ 모집인원), 정원외 3종 제외. 두 전형 묶음은 전형 방법·지원 자격이 달라 계열 모집이 경쟁률을
-          낮췄다는 인과는 판정하지 않습니다. 표와 같은 해 안의 대조는 <a href="/evaluation/recruit-mode">계열제 평가 › 계열·전공 모집 경쟁률</a>에 있습니다.
+          수시, 진학어플라이 최종 경쟁률(지원 건수 ÷ 모집인원), 정원외 3종 제외. 다만 두 전형 묶음은 전형 방법·지원 자격이 달라 계열 모집 때문에 경쟁률이
+          낮아졌다고 확정하지는 못했습니다. 표와 같은 해 안의 대조는 <a href="/evaluation/recruit-mode">계열제 평가 › 계열·전공 모집 경쟁률</a>에 있습니다.
         </p>
       </section>
 
