@@ -1,4 +1,8 @@
-import { proposalComparison, proposalOne, proposalQuota, proposalTwo, proposalTwoAdmission, type ReformRow } from "@/lib/reform2027Data";
+import {
+  proposalComparison, proposalOne, proposalQuota, proposalTwo, proposalTwoAdmission,
+  reviewDirection, reviewExternal, reviewGaps, reviewQuotaDiff, reviewRisks, reviewStops, reviewTiming,
+  type ReformRow
+} from "@/lib/reform2027Data";
 
 function ProposalTable({ rows, label }: { rows: ReformRow[]; label: string }) {
   return (
@@ -76,7 +80,7 @@ export function Reform2027Detail() {
         <h2 id="reform-one-title">단과대 트랙제</h2>
         <p className="eval-lead">신학대학과 글로벌인문대학은 글로벌인문스쿨의 269명을 공동으로 사용합니다. 강조한 항목은 발표 사진에 통합 트랙으로 표시된 전공입니다.</p>
         <ProposalTable rows={proposalOne} label="개편 1안" />
-        <p className="reform-note">미래교양대학의 자유전공스쿨(120명)과 국제학부(정원 외)는 별개의 모집단위입니다. 발표 사진에서 문예창작학에는 별도의 굵은 테두리가 표시됐습니다. 신설A·신설B·신설C는 이름과 배분 인원이 정해지지 않은 표시입니다.</p>
+        <p className="reform-note">미래교양대학의 자유전공스쿨(120명)과 국제학부(정원 외)는 별개의 모집단위입니다. 발표 사진에서 문예창작학에는 별도의 굵은 테두리가 표시됐습니다. 발표 사진의 신설A·신설B·신설C는 이름과 배분 인원이 정해지지 않아 위 표에 넣지 않았습니다(신설 가용 정원 54명).</p>
       </section>
 
       <section className="eval-story" aria-labelledby="reform-two-title">
@@ -142,6 +146,93 @@ export function Reform2027Detail() {
           </table>
         </div>
         <p className="reform-note">비율은 총 입학정원 1,193명을 분모로 계산한 뒤 소수 첫째 자리에서 반올림한 값입니다. 공동 정원 269명은 한 번만 합산했습니다.</p>
+      </section>
+
+      <section className="eval-story" aria-labelledby="reform-review-timing-title">
+        <span className="kicker">타당성 검토 ① · 잠정</span>
+        <h2 id="reform-review-timing-title">시기: 지금 전면 개편을 확정할 근거가 부족합니다</h2>
+        <p className="eval-lead">
+          개편안 원문이 배포되지 않아 발표 사진만으로 검토했습니다. 2029학년도 반영 기한(2027년 4월 말) 안에
+          정할 수 있는 대상은 전면 개편이 아니라 근거가 확인된 구성요소입니다.
+        </p>
+        <ul className="summary-points">
+          {reviewTiming.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
+
+      <section className="eval-story" aria-labelledby="reform-review-direction-title">
+        <span className="kicker">타당성 검토 ② · 잠정</span>
+        <h2 id="reform-review-direction-title">방향: 구성요소별 판정</h2>
+        <p className="eval-lead">
+          개편안을 여섯 구성요소로 나누어 이 사이트의 기존 분석과 대조했습니다. 두 가지는 기존 분석과 맞고,
+          한 가지는 판정할 수 없으며, 세 가지는 근거가 부족합니다.
+        </p>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table reform-review-table">
+            <thead><tr><th scope="col">구성요소</th><th scope="col">판정</th><th scope="col">근거</th></tr></thead>
+            <tbody>
+              {reviewDirection.map(([item, verdict, reason]) => (
+                <tr key={item}><th scope="row">{item}</th><td>{verdict}</td><td>{reason}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="eval-story" aria-labelledby="reform-review-diff-title">
+        <span className="kicker">타당성 검토 ③ · 잠정</span>
+        <h2 id="reform-review-diff-title">현행 입학정원과 개편안 대조</h2>
+        <p className="eval-lead">
+          현행 28개 전공의 입학정원을 개편안의 분야별로 다시 합산했습니다. 이 합산대로면 신설 가용 정원 54명과
+          자유전공 증원 20명은 인문 분야만이 아니라 경영경제와 AI 분야에서도 나옵니다.
+        </p>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table reform-review-table">
+            <thead><tr><th scope="col">분야</th><th scope="col">현행 전공</th><th scope="col">현행</th><th scope="col">개편안</th><th scope="col">차이</th></tr></thead>
+            <tbody>
+              {reviewQuotaDiff.map(([field, majors, now, plan]) => (
+                <tr key={field}>
+                  <th scope="row">{field}</th><td>{majors}</td><td>{now}명</td><td>{plan}명</td>
+                  <td>{plan - now > 0 ? `+${plan - now}` : `−${now - plan}`}</td>
+                </tr>
+              ))}
+              <tr className="reform-total"><th scope="row">합계</th><td>—</td><td>1,193명</td><td>1,193명</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="reform-note">
+          현행 입학정원은 2026학년도 전공 배정 그림에서 읽은 값입니다. 개편안 표에 이름이 없는 IT경영학·글로벌비즈니스학은
+          경영경제에, 금융공학·빅데이터융합학은 AI·공학에 넣었으며 이 분류는 가정입니다. IT경영학과 글로벌비즈니스학의
+          현행 입학정원 합은 53명이고, 개편안이 두 전공을 어떻게 처리하는지는 본부 확인이 필요합니다.
+        </p>
+      </section>
+
+      <section className="eval-story" aria-labelledby="reform-review-ext-title">
+        <span className="kicker">타당성 검토 ④ · 잠정</span>
+        <h2 id="reform-review-ext-title">외부 사례와 남은 질문</h2>
+        <ul className="summary-points">
+          {reviewExternal.map((item) => (
+            <li key={item.text}>
+              {item.text}
+              {item.href ? <> (<a href={item.href} target="_blank" rel="noreferrer">{item.name}</a>)</> : null}
+            </li>
+          ))}
+        </ul>
+        <h3 className="reform-sub">개편안대로 시행할 때의 실패 경로 세 가지</h3>
+        <ul className="summary-points">
+          {reviewRisks.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <h3 className="reform-sub">시행 전에 합의할 중단 지표(제안)</h3>
+        <ul className="summary-points">
+          {reviewStops.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <h3 className="reform-sub">양쪽 주장에 남은 공백</h3>
+        <ul className="summary-points">
+          {reviewGaps.map(([who, gap]) => <li key={who}><strong>{who}</strong>: {gap}</li>)}
+        </ul>
+        <p className="reform-note">
+          이 검토는 잠정입니다. 개편안 원문, 정부 사업 공고문, 전공별 재학 지속 자료가 확보되면 다시 판정합니다.
+        </p>
       </section>
 
       <section className="eval-story reform-source" aria-labelledby="reform-source-title">

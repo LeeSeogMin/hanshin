@@ -1,16 +1,16 @@
-import { demandSubItems, evaluationSubItems, menuItems } from "@/lib/content";
+import { demandSubItems, evaluationSubItems, improvementSubItems, menuItems } from "@/lib/content";
 
 export function IssueMenuGrid() {
   return (
     <section className="menu-section" id="issues">
       <div className="section-heading">
         <span className="kicker">다섯 상위 메뉴</span>
-        <h2>다섯 가지 검토 쟁점</h2>
+        <h2>다섯 가지 쟁점 검토</h2>
       </div>
       <div className="menu-grid">
         {menuItems.map((item) => {
           const subItems =
-            item.key === "evaluation" ? evaluationSubItems : item.key === "demand" ? demandSubItems : null;
+            item.key === "evaluation" ? evaluationSubItems : item.key === "demand" ? demandSubItems : item.key === "improvement" ? improvementSubItems : null;
           return (
             <article key={item.key} className={subItems ? "topic-card with-submenu" : "topic-card"}>
               <a className="topic-card-main" href={item.href}>

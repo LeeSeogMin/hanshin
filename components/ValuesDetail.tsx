@@ -133,7 +133,7 @@ export function ValuesDetail() {
       {/* 8. 관련 페이지 안내 */}
       <p className="eval-lead values-note">
         「AI 시대 한신대학교의 학제개편 방향에 대한 의견」 4개 항 검토는 <a href="/future">AI 시대 미래전략</a> 메뉴에 있습니다. 학과 최소 정원을 보장하는 설계안은{" "}
-        <a href="/improvement">전공운영 재설계</a> 메뉴에서 다룹니다.
+        <a href="/improvement/balance">전공운영 재설계 › 쏠림을 막는 설계</a> 메뉴에서 다룹니다.
       </p>
 
       {/* 9. 한계 */}

@@ -204,7 +204,7 @@ export function SummaryDetail() {
             className="summary-chart"
             viewBox={`0 0 ${W} ${H}`}
             role="img"
-            aria-label="2016~2026학년도 한신대와 가상의 비교 대학 경쟁률. 2026학년도 한신대 7.1, 가상의 비교 대학 10.51."
+            aria-label="2016~2026학년도 한신대와 가상의 비교 대학 경쟁률. 2026학년도 한신대 7.1, 가상의 비교 대학 10.45."
           >
             <rect
               x={sdidScale.x(2023) - 14}

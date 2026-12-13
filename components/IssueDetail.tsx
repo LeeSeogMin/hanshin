@@ -75,7 +75,7 @@ export function IssueDetail({ menuKey }: IssueDetailProps) {
           <div className="analysis-figure-scroll">
             <Image
               src="/images/evaluation-competition-analysis.svg"
-              alt="한신대와 합성대조군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
+              alt="한신대와 합성 비교군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
               width={1600}
               height={1040}
               priority
@@ -83,7 +83,7 @@ export function IssueDetail({ menuKey }: IssueDetailProps) {
             />
           </div>
           <figcaption>
-            data.xlsx 전국 패널을 1차 원자료로 SDID(합성대조군)를 직접 재현한 결과입니다(재현 스크립트:
+            data.xlsx 전국 패널을 1차 원자료로 SDID(합성 비교군)를 직접 재현한 결과입니다(재현 스크립트:
             scripts/sdid_replication.py). 비교군 대비 초과 하락의 <strong>방향은 일치합니다</strong>. 한신과 비교 기준의 차이는 계열제 이전에도 −1.10(2018) ~ +0.89(2021) 범위에 있었고,
             2022학년도 −0.94는 이 범위 안입니다. 2023~2026학년도 차이(−2.14 ~ −3.35)는 그 범위 밖입니다. 그 2022 급락은 계열제 시행의 결과가 아닙니다(같은 해 적성고사를
             폐지한 평택대·한국공학대와 협성대도 함께 하락했습니다). 이후 해당 대학들이 회복하는 동안 한신은 덜 회복했고(일부만 성립), 계열제는 이

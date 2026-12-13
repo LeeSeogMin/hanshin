@@ -98,7 +98,7 @@ export function EvaluationDetail() {
         </span>
         <h2>한신대와 합성 비교군의 경쟁률 변화(합성 이중차분)</h2>
         <p className="eval-detail-note">
-          여기서부터는 방법론 용어(SDID·합성대조군·플라시보 등)가 포함된 정밀 분석입니다. 같은 내용을 분석 결과로
+          여기서부터는 방법론 용어(SDID·합성 비교군·플라시보 등)가 포함된 정밀 분석입니다. 같은 내용을 분석 결과로
           본 ‘한신·평택 비교’는 아래에 접어 두었습니다.
         </p>
         <p className="eval-lead">{detail.lead}</p>
@@ -111,7 +111,7 @@ export function EvaluationDetail() {
           <div className="analysis-figure-scroll">
             <Image
               src="/images/evaluation-competition-analysis.svg"
-              alt="한신대와 합성대조군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
+              alt="한신대와 합성 비교군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
               width={1600}
               height={1040}
               priority
