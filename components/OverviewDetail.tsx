@@ -39,7 +39,7 @@ export function OverviewDetail() {
         </ol>
       </section>
 
-      <nav className="summary-parts" aria-label="종합(요약) 페이지 구성">
+      <nav className="summary-parts ov-parts" aria-label="종합(요약) 페이지 구성">
         {overviewParts.map((part) => (
           <a key={part.id} href={`#${part.id}`}>
             <b>{part.n}</b>

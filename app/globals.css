@@ -2390,6 +2390,10 @@ h2 {
 .ov-conclusion { margin: 12px 0 0; padding-left: 24px; max-width: 920px; }
 .ov-conclusion li { margin-top: 10px; font-size: 18px; line-height: 1.72; }
 .summary-verdict + .summary-parts { margin-top: 24px; }
+.summary-parts.ov-parts { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) {
+  .summary-parts.ov-parts { grid-template-columns: 1fr; }
+}
 .ov-claim h3 { font-size: 22px; line-height: 1.45; }
 .ov-verdict { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--teal-dark); background: var(--green-soft); font-size: 18px; line-height: 1.65; font-weight: 700; }
 .ov-verdict b { margin-right: 10px; color: var(--teal-dark); }
