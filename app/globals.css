@@ -2386,6 +2386,23 @@ h2 {
   .placebo-row .placebo-track { grid-column: 1 / -1; grid-row: 2; }
 }
 .summary-verdict p { max-width: 920px; }
+/* ── 종합(요약) 페이지 ── */
+.ov-conclusion { margin: 12px 0 0; padding-left: 24px; max-width: 920px; }
+.ov-conclusion li { margin-top: 10px; font-size: 18px; line-height: 1.72; }
+.summary-verdict + .summary-parts { margin-top: 24px; }
+.ov-claim h3 { font-size: 22px; line-height: 1.45; }
+.ov-verdict { margin: 12px 0 0; padding: 12px 14px; border-left: 4px solid var(--teal-dark); background: var(--green-soft); font-size: 18px; line-height: 1.65; font-weight: 700; }
+.ov-verdict b { margin-right: 10px; color: var(--teal-dark); }
+.ov-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 16px; }
+.ov-cols h4, .ov-sub { margin: 0; font-size: 17px; color: var(--muted); }
+.ov-sub { margin-top: 22px; }
+.ov-cols ul { margin: 8px 0 0; padding-left: 20px; }
+.ov-cols li { margin-top: 8px; font-size: 17px; line-height: 1.68; }
+.ov-claim .summary-links { margin-top: 16px; }
+@media (max-width: 760px) {
+  .ov-cols { grid-template-columns: 1fr; }
+  .ov-claim h3 { font-size: 20px; }
+}
 .summary-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .summary-links a { padding: 7px 12px; border: 1px solid var(--teal); border-radius: 8px; color: var(--teal-dark); font-weight: 700; text-decoration: none; }
 @media (max-width: 760px) {

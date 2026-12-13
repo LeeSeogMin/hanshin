@@ -84,7 +84,7 @@ export function SummaryDetail() {
         <span className="kicker">표 5</span>
         <h3 id="summary-field-ratio">계열별 경쟁률: 한신대와 수도권 대학 (2022·2026학년도)</h3>
         <p className="summary-caption">
-          경쟁률 = 정원내 지원자 ÷ 정원내 모집인원(대학알리미 학과별 신입생 충원 현황, 수시+정시). 계열은 대학알리미 표준분류이고, 괄호 안은 한신의 모집인원입니다. 모집인원 32명인 예체능계열은 표에 넣지 않았습니다.
+          경쟁률 = 정원내 지원자 ÷ 정원내 모집인원(대학알리미 학과별 신입생 충원 현황, 수시+정시). 계열은 대학알리미 표준분류를 따랐고, 자유전공은 표준분류의 광역계열입니다. 괄호 안은 한신의 모집인원입니다. 모집인원 32명인 예체능계열은 표에 넣지 않았습니다.
         </p>
         <FieldRatioTable />
         <ul className="summary-points">

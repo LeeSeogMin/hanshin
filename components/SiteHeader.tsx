@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { House, Menu, X, ClipboardList } from "lucide-react";
+import { House, Menu, X, ClipboardList, FileText } from "lucide-react";
 import { menuItems, type MenuKey } from "@/lib/content";
 
-export type NavKey = "home" | "summary" | MenuKey | "future" | "demand";
+export type NavKey = "home" | "overview" | "summary" | MenuKey | "future" | "demand";
 
 type SiteHeaderProps = {
   activeKey?: NavKey;
@@ -34,6 +34,10 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
         <nav className="desktop-nav" aria-label="주 메뉴">
           <a className={activeKey === "home" ? "nav-button active" : "nav-button"} href="/">
             <House aria-hidden="true" size={18} />홈
+          </a>
+          <a className={activeKey === "overview" ? "nav-button active" : "nav-button"} href="/overview">
+            <FileText aria-hidden="true" size={18} />
+            종합(요약)
           </a>
           {menuItems.map((item) => (
             <a key={item.key} className={item.key === activeKey ? "nav-button active" : "nav-button"} href={item.href}>
@@ -68,6 +72,14 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
           >
             <House aria-hidden="true" size={18} />
             <span>홈</span>
+          </a>
+          <a
+            className={activeKey === "overview" ? "mobile-nav-button active" : "mobile-nav-button"}
+            href="/overview"
+            onClick={closeMobile}
+          >
+            <FileText aria-hidden="true" size={18} />
+            <span>종합(요약)</span>
           </a>
           {menuItems.map((item) => (
             <a
