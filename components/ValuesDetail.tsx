@@ -1,12 +1,32 @@
-import { Prose } from "@/components/Prose";
-import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { valuesPage as V } from "@/lib/content";
 
-function SimpleTable({ columns, rows, wrap }: { columns: string[]; rows: string[][]; wrap?: boolean }) {
+type Block = { head: string; subs: string[]; notes: string[] };
+
+function Outline({ blocks }: { blocks: Block[] }) {
+  return (
+    <>
+      {blocks.map((b) => (
+        <div className="prose-outline eval-lead values-outline" key={b.head}>
+          <p className="po-head">{b.head}</p>
+          <ul>
+            {b.subs.map((t) => (
+              <li className="po-sub" key={t}>{t}</li>
+            ))}
+            {b.notes.map((t) => (
+              <li className="po-note" key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function SimpleTable({ columns, rows }: { columns: string[]; rows: string[][] }) {
   return (
     <div className="sim-table-wrap">
-      <table className={wrap ? "sim-table aptitude-options" : "sim-table values-table"}>
+      <table className="sim-table values-table">
         <thead>
           <tr>
             {columns.map((c) => (
@@ -32,13 +52,12 @@ function SimpleTable({ columns, rows, wrap }: { columns: string[]; rows: string[
 export function ValuesDetail() {
   return (
     <section className="detail-section eval-page" aria-labelledby="values-title">
-      {/* 1. 히어로 */}
       <header className="eval-hero">
         <span className="kicker">{V.eyebrow}</span>
         <h1 id="values-title" className="eval-hero-h1">
           {V.hero.headline}
         </h1>
-        <Prose className="eval-hero-sub" text={V.hero.headlineSub} />
+        <p className="eval-hero-sub">{V.hero.headlineSub}</p>
         <div className="eval-hero-badges">
           {V.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -47,100 +66,44 @@ export function ValuesDetail() {
             </span>
           ))}
         </div>
-        <div className="eval-hero-figure">
-          <div className="eval-hero-big">
-            <strong>{V.hero.big.value}</strong>
-            <span>{V.hero.big.label}</span>
-            <small>{V.hero.big.compare}</small>
-          </div>
-        </div>
       </header>
 
-      {/* 2. 신호등 */}
-      <div className="eval-signals">
-        {V.signals.map((s) => (
-          <span className={`bluf-signal ${s.tone}`} key={s.label}>
-            <strong>{s.label}</strong>
-            <small>{s.sub}</small>
-          </span>
-        ))}
-      </div>
+      {V.sections.map((s) => (
+        <section className="eval-story" aria-labelledby={`values-${s.id}`} key={s.id}>
+          <span className="kicker">{s.kicker}</span>
+          <h2 id={`values-${s.id}`}>{s.title}</h2>
+          <Outline blocks={s.blocks} />
+          {"table" in s && s.table ? <SimpleTable columns={s.table.columns} rows={s.table.rows} /> : null}
+          {"after" in s && s.after ? <Outline blocks={s.after} /> : null}
+          {"links" in s && s.links ? (
+            <p className="reform-note">
+              출처:{" "}
+              {s.links.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 ? " · " : null}
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.name}</a>
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </section>
+      ))}
 
-      {/* 3. 이해관계 표 */}
-      <section className="eval-story">
-        <span className="kicker">{V.interests.kicker}</span>
-        <h2>{V.interests.title}</h2>
-        <Prose className="eval-lead" text={V.interests.lead} />
-        <SimpleTable columns={V.interests.columns} rows={V.interests.rows} />
-      </section>
-
-      {/* 4. 양쪽 논리 */}
-      <section className="eval-logic">
-        <span className="kicker">{V.logic.kicker}</span>
-        <h2>{V.logic.title}</h2>
-        <Fold title="단계별 주장과 근거 보기">
-        <ol className="eval-logic-steps">
-          {V.logic.steps.map((step) => (
-            <li className="eval-logic-step" key={step.n}>
-              <span className="eval-step-num">{step.n}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <Prose text={step.body} />
-              </div>
-            </li>
-          ))}
-        </ol>
-        </Fold>
-      </section>
-
-      {/* 5. 시간 차이·양측 비교 */}
-      <section className="eval-story">
-        <span className="kicker">{V.horizon.kicker}</span>
-        <h2>{V.horizon.title}</h2>
-        <SimpleTable columns={V.horizon.columns} rows={V.horizon.rows} />
-      </section>
-      <section className="eval-story">
-        <span className="kicker">{V.sides.kicker}</span>
-        <h2>{V.sides.title}</h2>
-        <SimpleTable columns={V.sides.columns} rows={V.sides.rows} />
-      </section>
-
-      {/* 6. 제3의 대안 */}
-      <section className="eval-story">
-        <span className="kicker">{V.alternative.kicker}</span>
-        <h2>{V.alternative.title}</h2>
-        <div className="aptitude-cards">
-          {V.alternative.items.map((it) => (
-            <article className="aptitude-card" key={it.title}>
-              <div className="aptitude-card-head">
-                <strong>{it.title}</strong>
-              </div>
-              <Prose text={it.body} />
-            </article>
-          ))}
-        </div>
-        <Prose className="eval-lead values-note" text={V.alternative.note} />
-      </section>
-
-      {/* 7. 네 명제 판정 + 결론 */}
-      <section className="eval-story">
-        <span className="kicker">{V.propositions.kicker}</span>
-        <h2>{V.propositions.title}</h2>
-        <SimpleTable columns={V.propositions.columns} rows={V.propositions.rows} wrap />
-        <blockquote className="values-quote">{V.propositions.quote}</blockquote>
-      </section>
       <section className="eval-decisive">
-        <span className="kicker">종합</span>
-        <Prose text={V.propositions.conclusion} />
+        <span className="kicker">정리</span>
+        <ul className="summary-points">
+          {V.conclusion.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
       </section>
 
-      {/* 8. 관련 페이지 안내 */}
       <p className="eval-lead values-note">
-        「AI 시대 한신대학교의 학제개편 방향에 대한 의견」 4개 항 검토는 <a href="/future">AI 시대 미래전략</a> 메뉴에 있습니다. 학과 최소 정원을 보장하는 설계안은{" "}
-        <a href="/improvement/balance">전공운영 재설계 › 쏠림을 막는 설계</a> 메뉴에서 다룹니다.
+        융합 교육과정의 설계 조건과 「AI 시대 한신대학교의 학제개편 방향에 대한 의견」 검토는 <a href="/future">AI 시대 미래전략</a>, 전공 신설의 조건은{" "}
+        <a href="/majors">전공신설</a>, 수요가 낮은 전공의 최소 정원을 보장하는 설계안은{" "}
+        <a href="/improvement/balance">전공운영 재설계 › 쏠림을 막는 설계</a> 메뉴에 있습니다.
       </p>
 
-      {/* 9. 한계 */}
       <details className="fold-block">
         <summary className="fold-summary">
           <span className="kicker gap-kicker">
