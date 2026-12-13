@@ -1,4 +1,4 @@
-import { compositionMedian, compositionRows } from "@/lib/compositionData";
+import { compositionMedian, compositionRows, fieldRatioRows } from "@/lib/compositionData";
 
 const W = 900;
 const ROW = 34;
@@ -71,6 +71,32 @@ export function CompositionTable() {
               <td>{r.expected.toLocaleString()}</td>
               <td>{r.actual.toLocaleString()}</td>
               <td>{fmt(r.gap)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const ratio = (v: number | null, n?: number | null) => (v === null ? "—" : n ? `${v.toFixed(2)} (${n}명)` : v.toFixed(2));
+
+export function FieldRatioTable() {
+  return (
+    <div className="sim-table-wrap">
+      <table className="sim-table reform-table rm-table">
+        <caption className="sr-only">계열별 정원내 경쟁률, 한신대와 수도권 대학, 2022·2026학년도</caption>
+        <thead>
+          <tr><th scope="col">계열</th><th scope="col">한신 2022</th><th scope="col">한신 2026</th><th scope="col">수도권 2022</th><th scope="col">수도권 2026</th></tr>
+        </thead>
+        <tbody>
+          {fieldRatioRows.map((r) => (
+            <tr key={r.name} className={r.name === "인문사회" ? "row-best" : undefined}>
+              <th scope="row">{r.name}</th>
+              <td>{ratio(r.hs22, r.hsN22)}</td>
+              <td>{ratio(r.hs26, r.hsN26)}</td>
+              <td>{ratio(r.cap22)}</td>
+              <td>{ratio(r.cap26)}</td>
             </tr>
           ))}
         </tbody>

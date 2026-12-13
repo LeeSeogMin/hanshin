@@ -3,7 +3,8 @@ import { Fold } from "@/components/Fold";
 import { summaryText as S } from "@/lib/summaryData";
 import { RegionalTrend, SyntheticComparison, AptitudeComparison } from "@/components/EvaluationCharts";
 import { RecruitModeChart, RecruitModeTable } from "@/components/RecruitModeChart";
-import { CompositionChart, CompositionTable } from "@/components/CompositionChart";
+import { CompositionChart, CompositionTable, FieldRatioTable } from "@/components/CompositionChart";
+import { fieldRatioPoints } from "@/lib/compositionData";
 
 export function SummaryDetail() {
   return (
@@ -71,14 +72,27 @@ export function SummaryDetail() {
         </ul>
       </section>
 
-      {/* 5부. 계열 구성 통제 후 지원자 차이 */}
+      {/* 5부. 인문사회 전공의 경쟁력 */}
       <h2 className="summary-part-title" id="part-composition">
         <b>5</b>
         {S.parts[4].label}
       </h2>
       <p className="summary-part-lead">
-        한신은 정원의 약 7할이 인문사회여서, 인문사회 지원이 줄어든 시장 변화 때문에 덜 회복했을 수 있습니다. 그래서 학과 구성의 영향을 빼고도 한신이 덜 회복했는지 확인했습니다.
+        계열제는 인문사회 전공만으로는 지원자를 충분히 모으기 어렵다는 판단에서 시행됐습니다. 그래서 이 분석에서는 인문사회 전공의 경쟁력이 실제로 낮은지 검토했습니다. 먼저 한신의 계열별 경쟁률을 수도권 대학의 같은 계열과 비교하고, 이어서 학과 구성의 영향을 빼고도 한신 지원자가 기대보다 적은지 확인했습니다.
       </p>
+      <section className="summary-sheet" aria-labelledby="summary-field-ratio">
+        <span className="kicker">표 5</span>
+        <h3 id="summary-field-ratio">계열별 경쟁률: 한신대와 수도권 대학 (2022·2026학년도)</h3>
+        <p className="summary-caption">
+          경쟁률 = 정원내 지원자 ÷ 정원내 모집인원(대학알리미 학과별 신입생 충원 현황, 수시+정시). 계열은 대학알리미 표준분류이고, 괄호 안은 한신의 모집인원입니다. 모집인원 32명인 예체능계열은 표에 넣지 않았습니다.
+        </p>
+        <FieldRatioTable />
+        <ul className="summary-points">
+          {fieldRatioPoints.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </section>
       <section className="summary-sheet" aria-labelledby="summary-composition">
         <span className="kicker">그림 5</span>
         <h3 id="summary-composition">학과 구성을 감안한 기대 지원자 대비 2026학년도 실제 지원자 (적성고사 폐지 8개 대학)</h3>
