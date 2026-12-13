@@ -56,7 +56,7 @@ export function RecruitModeDetail() {
       </section>
 
       <section className="eval-decisive summary-verdict">
-        <span className="kicker">검토 결과 (잠정)</span>
+        <span className="kicker">잠정 결론</span>
         <h2>섞어서 전체 경쟁률을 높인다는 목적을 달성했다는 근거는 없습니다</h2>
         <p>
           계열 단위 전형의 경쟁률은 전환 직후 떨어졌고 5년 내내 전공 단위 전형보다 낮았습니다. 같은 해 안의 대조에서는 2026학년도에 두 값이 비슷했고 2027학년도에 묶은 계열이 더 낮았으며,

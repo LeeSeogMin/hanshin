@@ -110,7 +110,7 @@ export function FutureDetail() {
             <thead>
               <tr>
                 <th>의견</th>
-                <th>검토 결과</th>
+                <th>평가</th>
                 <th>검토</th>
               </tr>
             </thead>

@@ -85,12 +85,12 @@ export function OverviewDetail() {
       </h2>
       <section className="summary-sheet" aria-labelledby="overview-claim-table">
         <span className="kicker">표 2</span>
-        <h3 id="overview-claim-table">쟁점별 검토 결과</h3>
+        <h3 id="overview-claim-table">쟁점별 요약</h3>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table">
-            <caption className="sr-only">쟁점별 검토 결과와 핵심 수치</caption>
+            <caption className="sr-only">쟁점별 결론과 핵심 수치</caption>
             <thead>
-              <tr><th scope="col">쟁점</th><th scope="col">검토 결과</th><th scope="col">핵심 수치</th></tr>
+              <tr><th scope="col">쟁점</th><th scope="col">결론</th><th scope="col">핵심 수치</th></tr>
             </thead>
             <tbody>
               {overviewClaimTable.map((r, i) => (
@@ -111,7 +111,6 @@ export function OverviewDetail() {
           <span className="kicker">{c.kicker ?? `본부 주장 ${i + 1}`}</span>
           <h3 id={c.id}>「{c.claim}」</h3>
           <p className="ov-verdict">
-            <b>검토 결과</b>
             {c.verdict}
           </p>
           {c.visual === "recruit" && (
