@@ -6,14 +6,14 @@ import {
   overviewClaimTable,
   overviewConclusion,
   overviewHead as H,
-  overviewChoiceRows,
   overviewFutureAvoid,
   overviewFutureDirections,
   overviewFutureLimit,
   overviewParts,
   overviewPopRows,
   overviewResultNote,
-  overviewResults
+  overviewResults,
+  overviewValuesRows
 } from "@/lib/overviewData";
 
 export function OverviewDetail() {
@@ -127,20 +127,20 @@ export function OverviewDetail() {
               <p className="summary-caption">{majorUnitNote}</p>
             </figure>
           )}
-          {c.visual === "choice" && (
+          {c.visual === "values" && (
             <figure className="ov-figure">
-              <figcaption>한신대에서 운영 중인 전공 선택·변경 제도</figcaption>
+              <figcaption>「학과 이기주의」 논쟁의 쟁점별 요지</figcaption>
               <div className="sim-table-wrap">
                 <table className="sim-table reform-table">
-                  <caption className="sr-only">운영 중인 전공 선택·변경 제도</caption>
+                  <caption className="sr-only">학과 이기주의 논쟁의 쟁점별 요지</caption>
                   <thead>
-                    <tr><th scope="col">제도</th><th scope="col">내용</th></tr>
+                    <tr><th scope="col">쟁점</th><th scope="col">요지</th></tr>
                   </thead>
                   <tbody>
-                    {overviewChoiceRows.map((r) => (
-                      <tr key={r.name}>
-                        <th scope="row">{r.name}</th>
-                        <td>{r.detail}</td>
+                    {overviewValuesRows.map((r) => (
+                      <tr key={r.issue}>
+                        <th scope="row">{r.issue}</th>
+                        <td>{r.point}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -170,7 +170,7 @@ export function OverviewDetail() {
               </div>
             </figure>
           )}
-          <div className="ov-cols">
+          <div className={c.counter.length ? "ov-cols" : "ov-cols ov-cols-one"}>
             <div>
               <h4>{c.factsTitle ?? "확인한 자료"}</h4>
               <ul>
@@ -179,14 +179,16 @@ export function OverviewDetail() {
                 ))}
               </ul>
             </div>
-            <div>
-              <h4>{c.counterTitle ?? "본부 주장을 뒷받침하는 사실과 한계"}</h4>
-              <ul>
-                {c.counter.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
+            {c.counter.length > 0 && (
+              <div>
+                <h4>{c.counterTitle ?? "본부 주장을 뒷받침하는 사실과 한계"}</h4>
+                <ul>
+                  {c.counter.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           {c.note && (
             <p className="ov-note">
