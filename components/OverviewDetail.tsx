@@ -6,8 +6,12 @@ import {
   overviewClaimTable,
   overviewConclusion,
   overviewHead as H,
-  overviewLinks,
-  overviewNext,
+  overviewChoiceRows,
+  overviewFutureAi,
+  overviewFutureAiNote,
+  overviewFutureAvoid,
+  overviewFutureDirections,
+  overviewFutureLimit,
   overviewParts,
   overviewPopRows,
   overviewResultNote,
@@ -72,6 +76,9 @@ export function OverviewDetail() {
           </table>
         </div>
         <p className="summary-caption">{overviewResultNote}</p>
+        <p className="ov-more">
+          자세한 내용은 여기를 참조 바랍니다 → <a href="/summary">계열제 요약</a>
+        </p>
       </section>
 
       {/* 2부. 본부 주장과 자료 대조 */}
@@ -122,6 +129,27 @@ export function OverviewDetail() {
               <FieldRatioTable />
             </figure>
           )}
+          {c.visual === "choice" && (
+            <figure className="ov-figure">
+              <figcaption>한신대에서 운영 중인 전공 선택·변경 제도</figcaption>
+              <div className="sim-table-wrap">
+                <table className="sim-table reform-table">
+                  <caption className="sr-only">운영 중인 전공 선택·변경 제도</caption>
+                  <thead>
+                    <tr><th scope="col">제도</th><th scope="col">내용</th></tr>
+                  </thead>
+                  <tbody>
+                    {overviewChoiceRows.map((r) => (
+                      <tr key={r.name}>
+                        <th scope="row">{r.name}</th>
+                        <td>{r.detail}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          )}
           {c.visual === "pop" && (
             <figure className="ov-figure">
               <figcaption>전국 18세 인구(통계청 중위추계)와 본부 예측의 미달 시점</figcaption>
@@ -162,42 +190,84 @@ export function OverviewDetail() {
               </ul>
             </div>
           </div>
-          <p className="summary-links">
-            <a href={c.href}>{c.linkLabel}</a>
+          <p className="ov-more">
+            자세한 내용은 여기를 참조 바랍니다 → <a href={c.href}>{c.linkLabel}</a>
           </p>
         </section>
       ))}
 
-      {/* 3부. 향후 방향 */}
-      <h2 className="summary-part-title" id="ov-next">
+      {/* 3부. AI 시대 미래전략 */}
+      <h2 className="summary-part-title" id="ov-future">
         <b>3</b>
         {overviewParts[2].label}
       </h2>
-      <section className="summary-sheet" aria-label="향후 방향">
+      <section className="summary-sheet" aria-labelledby="overview-future">
         <span className="kicker">표 3</span>
+        <h3 id="overview-future">AI 활용역량과 전공역량의 결합</h3>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table">
-            <caption className="sr-only">향후 방향: 순서별 할 일</caption>
+            <caption className="sr-only">AI 시대 미래전략의 방향</caption>
             <thead>
-              <tr><th scope="col">순서</th><th scope="col">할 일</th><th scope="col">세부 내용</th></tr>
+              <tr><th scope="col">방향</th><th scope="col">내용</th></tr>
             </thead>
             <tbody>
-              {overviewNext.map((r, i) => (
-                <tr key={r.step}>
-                  <th scope="row">{i + 1}. {r.step}</th>
-                  <td>{r.what}</td>
+              {overviewFutureDirections.map((r) => (
+                <tr key={r.name}>
+                  <th scope="row">{r.name}</th>
                   <td>{r.detail}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="summary-links">
-          {overviewLinks.map((l) => (
-            <a key={l.href} href={l.href}>
-              {l.label}
-            </a>
-          ))}
+        <p className="ov-verdict">
+          <b>한계</b>
+          {overviewFutureLimit}
+        </p>
+      </section>
+      <section className="summary-sheet" aria-labelledby="overview-future-ai">
+        <span className="kicker">표 4</span>
+        <h3 id="overview-future-ai">AI 단위의 수시 경쟁률 (진학사 최종 집계)</h3>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table rm-table">
+            <caption className="sr-only">AI 단위와 정원내 수시 전체의 경쟁률, 2026·2027학년도</caption>
+            <thead>
+              <tr><th scope="col">모집 단위</th><th scope="col">2026학년도</th><th scope="col">2027학년도</th></tr>
+            </thead>
+            <tbody>
+              {overviewFutureAi.map((r) => (
+                <tr key={r.unit} className={r.unit === "정원내 수시 전체" ? "row-best" : undefined}>
+                  <th scope="row">{r.unit}</th>
+                  <td>{r.y26}</td>
+                  <td>{r.y27}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="summary-caption">{overviewFutureAiNote}</p>
+      </section>
+      <section className="summary-sheet" aria-labelledby="overview-future-avoid">
+        <span className="kicker">표 5</span>
+        <h3 id="overview-future-avoid">근거가 부족한 개편안</h3>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table">
+            <caption className="sr-only">근거가 부족한 개편안과 이유</caption>
+            <thead>
+              <tr><th scope="col">개편안</th><th scope="col">근거가 부족한 이유</th></tr>
+            </thead>
+            <tbody>
+              {overviewFutureAvoid.map((r) => (
+                <tr key={r.plan}>
+                  <th scope="row">{r.plan}</th>
+                  <td>{r.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="ov-more">
+          자세한 내용은 여기를 참조 바랍니다 → <a href="/future">AI 시대 미래전략</a>
         </p>
       </section>
     </section>

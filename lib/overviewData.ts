@@ -20,7 +20,7 @@ export const overviewConclusion = [
 export const overviewParts = [
   { id: "ov-result", n: "1", label: "계열제 시행 뒤의 입시 결과", sub: "비교 기준 다섯 가지" },
   { id: "ov-claims", n: "2", label: "본부 주장과 자료 대조", sub: "주장 네 가지" },
-  { id: "ov-next", n: "3", label: "향후 방향", sub: "평가 먼저, 개편은 그다음" }
+  { id: "ov-future", n: "3", label: "AI 시대 미래전략", sub: "전공 교육에 AI 활용 교육 결합" }
 ];
 
 export const overviewResults = [
@@ -56,7 +56,7 @@ export const overviewResultNote =
 
 export type OverviewClaim = {
   id: string;
-  visual?: "recruit" | "field" | "pop";
+  visual?: "recruit" | "field" | "pop" | "choice";
   claim: string;
   verdict: string;
   facts: string[];
@@ -121,6 +121,7 @@ export const overviewClaims: OverviewClaim[] = [
   },
   {
     id: "ov-claim-dept",
+    visual: "choice",
     claim: "정원 조정에 반대하는 것은 학과 이기주의이고, 학과 구분은 학생의 선택과 융합을 막는다",
     verdict: "자료로 판정할 수 없습니다. 본부가 전공별 배정 결과와 다전공 이수 자료를 공개해야 확인할 수 있습니다.",
     facts: [
@@ -137,27 +138,37 @@ export const overviewClaims: OverviewClaim[] = [
   }
 ];
 
-export const overviewNext = [
-  {
-    step: "평가",
-    what: "계열제 시행 결과를 먼저 평가합니다.",
-    detail: "본부는 2024~2026학년도 전공별 배정 결과, 전공예약·계열 배정 인원, 다전공 이수 분포를 공개해야 합니다."
-  },
-  {
-    step: "선별",
-    what: "근거가 확인된 구성요소부터 정합니다.",
-    detail: "전공예약제 유지와 전공별 최소 인원 보장은 기존 분석과 맞고, 완전 계열제 확대와 통합 트랙은 근거가 부족합니다."
-  },
-  {
-    step: "배분 조건",
-    what: "신설 가용 정원 54명은 배분 기준, 성과 기준, 기준에 못 미칠 때의 정원 환원 조건을 정한 뒤에 배분합니다.",
-    detail: "이 조건은 인문사회 분야의 신설·증원에도 똑같이 적용합니다."
-  },
-  {
-    step: "시한",
-    what: "2029학년도 모집에 반영하려면 2027년 4월 말까지 정해야 합니다.",
-    detail: "그 전에 한신 지원층 수요조사를 실시해 모집 방식과 전공 구성의 선호를 확인합니다."
-  }
+// 3부. AI 시대 미래전략 요약(content.ts futurePage와 같은 내용·수치).
+export const overviewFutureDirections = [
+  { name: "전공 교육 + AI 활용 교육", detail: "전공 지식과 분석 방법은 그대로 깊게 가르치고, 전공과 관계없이 AI 도구를 활용하는 교육을 더합니다. 인문·사회 전공 학생도 대상입니다." },
+  { name: "두 단과대학을 잇는 융합트랙·마이크로전공", detail: "새 전공을 만들지 않고 인문사회대와 AI·SW대를 잇습니다. 2025학년도 신입생부터 다전공이 의무이고 마이크로전공(9학점)으로도 채울 수 있어, 현행 제도 안에서 설계할 수 있습니다." },
+  { name: "시범 운영 후 단계적 확대", detail: "트랙 하나를 먼저 운영하고 이수율·진로·만족도를 확인한 뒤 넓힙니다. 정원 이동이 없고, 성과가 기준에 못 미치면 중단하기 쉽습니다." }
+];
+
+export const overviewFutureAi = [
+  { unit: "AI·SW학", y26: "4.3", y27: "6.10" },
+  { unit: "AI시스템반도체학", y26: "4.7", y27: "12.15" },
+  { unit: "정원내 수시 전체", y26: "5.95", y27: "7.07" }
+];
+
+export const overviewFutureAiNote =
+  "두 해의 결과가 서로 달라, 이 경쟁률은 AI 단위를 늘리는 근거로도 줄이는 근거로도 쓸 수 없습니다.";
+
+export const overviewFutureAvoid = [
+  { plan: "수요 확인 없는 전공 신설", why: "총 입학정원이 거의 고정이어서 신설 정원·교원·예산은 기존 전공에서 옮겨 와야 합니다." },
+  { plan: "계열 모집 확대로 경쟁률 회복 기대", why: "계열 단위 모집이 경쟁률을 올렸다는 근거가 없습니다." },
+  { plan: "인문사회 단과대학을 경쟁률 하락의 주원인으로 단정", why: "학과 구성을 통제한 뒤에도 2022→2026 지원자는 기대보다 16.2% 적었습니다." }
+];
+
+export const overviewFutureLimit =
+  "이 방향은 교육 내용을 바꾸는 제안입니다. 입학 경쟁률을 높인다는 근거는 아직 없으므로, 경쟁률 대책으로 삼으려면 수요조사를 먼저 해야 합니다.";
+
+// 본부 주장 4의 제도 표(본문 facts와 같은 내용).
+export const overviewChoiceRows = [
+  { name: "계열 안 전공 선택", detail: "전공별 입학정원의 150%까지" },
+  { name: "자유전공학부", detail: "2026학년도 정원 120명" },
+  { name: "다전공", detail: "2025학년도 신입생부터 의무" },
+  { name: "전과", detail: "운영 중" }
 ];
 
 // 2부 첫머리의 판정 요약표. 수치는 아래 overviewClaims 본문과 같은 값이다.
@@ -176,10 +187,3 @@ export const overviewPopRows = [
   { year: "2040년", value: "26.1만 명", note: "2026년보다 46.2% 적음" }
 ];
 
-export const overviewLinks = [
-  { href: "/summary", label: "계열제 요약(그래프)" },
-  { href: "/evaluation", label: "계열제 효과평가" },
-  { href: "/improvement/reform2027", label: "2027 개편안" },
-  { href: "/demand/values", label: "학과 이기주의" },
-  { href: "/majors", label: "전공신설" }
-];
