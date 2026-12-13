@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { ExternalLink } from "lucide-react";
 import type { DemandPage } from "@/lib/content";
 
@@ -14,7 +15,7 @@ export function DemandDetail({ page }: DemandDetailProps) {
         <h1 id="demand-title" className="eval-hero-h1">
           {page.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{page.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={page.hero.headlineSub} />
         <div className="eval-hero-badges">
           {page.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -46,7 +47,7 @@ export function DemandDetail({ page }: DemandDetailProps) {
       <section className="eval-story">
         <span className="kicker">{page.story.kicker}</span>
         <h2>{page.story.title}</h2>
-        <p className="eval-lead">{page.story.body}</p>
+        <Prose className="eval-lead" text={page.story.body} />
       </section>
 
       {/* 4. 핵심 카드 (번호 매김) */}
@@ -59,7 +60,7 @@ export function DemandDetail({ page }: DemandDetailProps) {
               <span className="eval-step-num">{index + 1}</span>
               <div>
                 <h3>{card.title}</h3>
-                <p>{card.body}</p>
+                <Prose text={card.body} />
               </div>
             </li>
           ))}
@@ -100,12 +101,12 @@ export function DemandDetail({ page }: DemandDetailProps) {
             <h3>{page.surveyForm.title}</h3>
           </summary>
           <div className="demand-plan-body">
-            <p className="eval-lead">{page.surveyForm.intro}</p>
+            <Prose className="eval-lead" text={page.surveyForm.intro} />
             <div className="demand-plan-sections">
               {page.surveyForm.sections.map((section) => (
                 <article className="demand-plan-section" key={section.title}>
                   <h4>{section.title}</h4>
-                  {section.body ? <p>{section.body}</p> : null}
+                  {section.body ? <Prose text={section.body} /> : null}
                   {section.bullets ? (
                     <ul>
                       {section.bullets.map((item) => (

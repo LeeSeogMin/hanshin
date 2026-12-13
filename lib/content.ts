@@ -9,6 +9,7 @@ import {
   GitBranch,
   GraduationCap,
   History,
+  LayoutDashboard,
   LineChart,
   TrendingDown,
   MessageSquareText,
@@ -75,9 +76,16 @@ export const menuItems = [
   }
 ];
 
-export type EvaluationSubKey = "effect" | "recruit" | "aptitude" | "cases";
+export type EvaluationSubKey = "summary" | "effect" | "recruit" | "aptitude" | "cases";
 
 export const evaluationSubItems = [
+  {
+    key: "summary" as const,
+    href: "/summary",
+    label: "계열제 요약",
+    description: "경쟁률 비교 네 가지를 그래프로 요약합니다.",
+    icon: LayoutDashboard
+  },
   {
     key: "effect" as const,
     href: "/evaluation",
@@ -273,7 +281,7 @@ export const futurePage = {
       "수요 확인 없는 전공 신설 — 한신 총 입학정원은 거의 고정이라 신설 정원·교원·예산은 기존 전공에서 옮겨 와야 합니다. 신설이 대학 전체 지원자를 늘리는지는 확인되지 않았습니다.",
       "근거 없는 인기 전공 정원 감축 — 지원이 몰리는 전공의 정원을 줄이면 그 전공 지원자가 다른 대학으로 갈 수 있습니다. 전공 배정 단계에서 상한을 단계적으로 여는 장치(‘쏠림을 막는 설계’)와는 다른 문제입니다.",
       "계열 모집 확대를 근거로 경쟁률 회복을 기대하는 것 — 계열 단위 모집이 경쟁률을 올렸다는 근거는 없습니다. 계열제는 상대적 회복 부진의 1순위 원인 후보이나, 원인인지와 영향의 크기는 판정하지 못했습니다(‘계열제 평가’ 참조).",
-      "인문사회 단대를 경쟁률 하락의 주원인으로 단정하는 것 — 인문사회 비중으로 설명되는 몫(구성 효과)은 분석에서 약한 후보로 나왔습니다. 학과 구성을 통제한 뒤에도 2022→2026 지원자는 기대보다 16.2% 적었습니다(‘계열제 평가’ 참조)."
+      "인문사회 단대를 경쟁률 하락의 주원인으로 단정하는 것 — 인문사회 비중으로 설명되는 몫(구성 효과)은 분석에서 약한 후보로 나왔습니다. 학과 구성을 통제한 뒤에도 2022→2026 지원자는 기대보다 16.2% 적었습니다(‘적성고사 폐지 대학’ 4번 참조)."
     ]
   },
   questions: {
@@ -1856,6 +1864,11 @@ export const evaluationPage = {
         grade: "비교군 맥락",
         items: [
           {
+            name: "평택대 재단의 사회적 물의(과거)",
+            desc: "2017년경 공개 보도된 배경 사실(분석 구간 2022~2026 이전이라 회복과는 무관)",
+            href: "https://www.yna.co.kr/view/AKR20171119042600061"
+          },
+          {
             name: "평택대 일반재정지원 미선정",
             desc: "2022~2024년 일반재정지원 대학 미선정 보도",
             href: "https://www.ptsisa.com/news/articleView.html?idxno=33978"
@@ -1881,7 +1894,7 @@ export const evaluationPage = {
       }
     ],
     safety:
-      "비교 대학의 사정은 공개 보도·공시로 확인되는 범위에서만 사용합니다."
+      "비교 대학의 사정은 공개 보도·공시로 확인되는 범위에서만 사용합니다. 평택대 맥락은 '그럼에도 회복한 비교군'이라는 해석 보조자료이며, 평택대 자체 평가가 목적이 아닙니다."
   }
 };
 

@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import { BookOpen, TriangleAlert } from "lucide-react";
 import { gapsByMenu, improvementPage as I, menuBlockLabels, type ImprovementSubKey } from "@/lib/content";
@@ -27,14 +28,14 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
         <h1 id="improvement-title" className="eval-hero-h1">
           {titleByKey[activeKey]}
         </h1>
-        <p className="eval-hero-sub">{I.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={I.hero.headlineSub} />
       </header>
 
       {/* === 축 ② 대규모 전환 → 증분형 보조 맞추기 === */}
       {activeKey === "incremental" ? (
         <section className="eval-story">
           <span className="kicker">{I.incremental.kicker}</span>
-          <p className="eval-lead">{I.incremental.lead}</p>
+          <Prose className="eval-lead" text={I.incremental.lead} />
           <div className="eval-hero-badges pillar-points">
             {I.incremental.points.map((p) => (
               <span className={`eval-badge ${p.tone}`} key={p.label}>
@@ -45,7 +46,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
           </div>
           <article className="eval-support-card pillar-framing">
             <h4>{I.incremental.framing.title}</h4>
-            <p>{I.incremental.framing.body}</p>
+            <Prose text={I.incremental.framing.body} />
           </article>
           <Fold title={I.incremental.how.title}>
           <div className="eval-howmodeled">
@@ -66,7 +67,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
       {activeKey === "stability" ? (
         <section className="eval-story">
           <span className="kicker">{I.stability.kicker}</span>
-          <p className="eval-lead">{I.stability.lead}</p>
+          <Prose className="eval-lead" text={I.stability.lead} />
           <article className="sim-card pillar-table">
             <h4>{I.stability.table.title}</h4>
             <div className="sim-table-wrap">
@@ -91,16 +92,16 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
                 </tbody>
               </table>
             </div>
-            <p className="sim-interpretation">{I.stability.table.caption}</p>
+            <Prose className="sim-interpretation" text={I.stability.table.caption} />
           </article>
           <div className="eval-support-grid pillar-stance-grid">
             <article className="eval-support-card">
               <h4>{I.stability.contrast.title}</h4>
-              <p>{I.stability.contrast.body}</p>
+              <Prose text={I.stability.contrast.body} />
             </article>
             <article className="eval-support-card pillar-stance">
               <h4>{I.stability.stance.title}</h4>
-              <p>{I.stability.stance.body}</p>
+              <Prose text={I.stability.stance.body} />
             </article>
           </div>
         </section>
@@ -113,14 +114,14 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
           <section className="eval-story">
             <span className="kicker">{I.intro.kicker}</span>
             <h2>{I.intro.title}</h2>
-            <p className="eval-lead">{I.intro.body}</p>
+            <Prose className="eval-lead" text={I.intro.body} />
           </section>
 
           {/* 시뮬레이션 (쉬운 표) */}
           <section className="eval-story">
             <span className="kicker">{I.sims.kicker}</span>
             <h2>{I.sims.title}</h2>
-            <p className="eval-lead">{I.sims.lead}</p>
+            <Prose className="eval-lead" text={I.sims.lead} />
             <div className="sim-grid">
               {I.sims.tables.map((t) => (
                 <article className="sim-card" key={t.title}>
@@ -147,7 +148,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
                       </tbody>
                     </table>
                   </div>
-                  <p className="sim-interpretation">{t.note}</p>
+                  <Prose className="sim-interpretation" text={t.note} />
                 </article>
               ))}
             </div>
@@ -165,7 +166,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
               </div>
               </Fold>
             ) : null}
-            <p className="eval-figure-note">{I.sims.caveat}</p>
+            <Prose className="eval-figure-note" text={I.sims.caveat} />
           </section>
 
           {/* 용어 풀이 (접기) */}
@@ -195,7 +196,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
               {I.cards.items.map((card) => (
                 <article className="eval-support-card" key={card.title}>
                   <h4>{card.title}</h4>
-                  <p>{card.body}</p>
+                  <Prose text={card.body} />
                 </article>
               ))}
             </div>
@@ -207,7 +208,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
       {activeKey === "multimajor" ? (
         <section className="eval-story">
           <span className="kicker">{I.multiMajor.kicker}</span>
-          <p className="eval-lead">{I.multiMajor.lead}</p>
+          <Prose className="eval-lead" text={I.multiMajor.lead} />
           <div className="eval-hero-badges pillar-points">
             {I.multiMajor.points.map((p) => (
               <span className={`eval-badge ${p.tone}`} key={p.label}>
@@ -220,7 +221,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
             {I.multiMajor.cards.map((card) => (
               <article className="eval-support-card" key={card.title}>
                 <h4>{card.title}</h4>
-                <p>{card.body}</p>
+                <Prose text={card.body} />
               </article>
             ))}
           </div>
@@ -248,11 +249,11 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
                 </tbody>
               </table>
             </div>
-            <p className="sim-interpretation">{I.multiMajor.table.caption}</p>
+            <Prose className="sim-interpretation" text={I.multiMajor.table.caption} />
           </article>
           <article className="eval-support-card pillar-stance">
             <h4>{I.multiMajor.stance.title}</h4>
-            <p>{I.multiMajor.stance.body}</p>
+            <Prose text={I.multiMajor.stance.body} />
           </article>
         </section>
       ) : null}

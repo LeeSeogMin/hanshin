@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { House, Menu, LayoutDashboard, X, ClipboardList } from "lucide-react";
+import { House, Menu, X, ClipboardList } from "lucide-react";
 import { menuItems, type MenuKey } from "@/lib/content";
 
 export type NavKey = "home" | "summary" | MenuKey | "future" | "demand";
@@ -34,10 +34,6 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
         <nav className="desktop-nav" aria-label="주 메뉴">
           <a className={activeKey === "home" ? "nav-button active" : "nav-button"} href="/">
             <House aria-hidden="true" size={18} />홈
-          </a>
-          <a className={activeKey === "summary" ? "nav-button active" : "nav-button"} href="/summary">
-            <LayoutDashboard aria-hidden="true" size={18} />
-            계열제 요약
           </a>
           {menuItems.map((item) => (
             <a key={item.key} className={item.key === activeKey ? "nav-button active" : "nav-button"} href={item.href}>
@@ -72,14 +68,6 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
           >
             <House aria-hidden="true" size={18} />
             <span>홈</span>
-          </a>
-          <a
-            className={activeKey === "summary" ? "mobile-nav-button active" : "mobile-nav-button"}
-            href="/summary"
-            onClick={closeMobile}
-          >
-            <LayoutDashboard aria-hidden="true" size={18} />
-            <span>계열제 요약</span>
           </a>
           {menuItems.map((item) => (
             <a

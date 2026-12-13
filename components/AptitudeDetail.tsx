@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { aptitudePage as A } from "@/lib/content";
@@ -11,7 +12,7 @@ export function AptitudeDetail() {
         <h1 id="aptitude-title" className="eval-hero-h1">
           {A.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{A.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={A.hero.headlineSub} />
         <div className="eval-hero-badges">
           {A.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -43,7 +44,7 @@ export function AptitudeDetail() {
       <section className="eval-story">
         <span className="kicker">{A.table.kicker}</span>
         <h2>{A.table.title}</h2>
-        <p className="eval-lead">{A.table.lead}</p>
+        <Prose className="eval-lead" text={A.table.lead} />
         <div className="sim-table-wrap">
           <table className="sim-table">
             <thead>
@@ -84,7 +85,7 @@ export function AptitudeDetail() {
               <span className="eval-step-num">{step.n}</span>
               <div>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <Prose text={step.body} />
               </div>
             </li>
           ))}
@@ -95,7 +96,7 @@ export function AptitudeDetail() {
       <section className="eval-story">
         <span className="kicker">{A.changes.kicker}</span>
         <h2>{A.changes.title}</h2>
-        <p className="eval-lead">{A.changes.lead}</p>
+        <Prose className="eval-lead" text={A.changes.lead} />
         <Fold title="대학별 전형 변화 보기">
         <div className="aptitude-cards">
           {A.changes.cards.map((c) => (
@@ -124,7 +125,7 @@ export function AptitudeDetail() {
         <span className="kicker">{A.common.kicker}</span>
         <h2>{A.common.title}</h2>
         {A.common.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
+          <Prose key={p} text={p} />
         ))}
       </section>
 

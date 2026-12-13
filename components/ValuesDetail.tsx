@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { valuesPage as V } from "@/lib/content";
@@ -37,7 +38,7 @@ export function ValuesDetail() {
         <h1 id="values-title" className="eval-hero-h1">
           {V.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{V.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={V.hero.headlineSub} />
         <div className="eval-hero-badges">
           {V.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -69,7 +70,7 @@ export function ValuesDetail() {
       <section className="eval-story">
         <span className="kicker">{V.interests.kicker}</span>
         <h2>{V.interests.title}</h2>
-        <p className="eval-lead">{V.interests.lead}</p>
+        <Prose className="eval-lead" text={V.interests.lead} />
         <SimpleTable columns={V.interests.columns} rows={V.interests.rows} />
       </section>
 
@@ -84,7 +85,7 @@ export function ValuesDetail() {
               <span className="eval-step-num">{step.n}</span>
               <div>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <Prose text={step.body} />
               </div>
             </li>
           ))}
@@ -114,11 +115,11 @@ export function ValuesDetail() {
               <div className="aptitude-card-head">
                 <strong>{it.title}</strong>
               </div>
-              <p>{it.body}</p>
+              <Prose text={it.body} />
             </article>
           ))}
         </div>
-        <p className="eval-lead values-note">{V.alternative.note}</p>
+        <Prose className="eval-lead values-note" text={V.alternative.note} />
       </section>
 
       {/* 7. 네 명제 판정 + 결론 */}
@@ -130,7 +131,7 @@ export function ValuesDetail() {
       </section>
       <section className="eval-decisive">
         <span className="kicker">종합</span>
-        <p>{V.propositions.conclusion}</p>
+        <Prose text={V.propositions.conclusion} />
       </section>
 
       {/* 8. 관련 페이지 안내 */}

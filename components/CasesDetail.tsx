@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { TriangleAlert } from "lucide-react";
 import { casesPage as C, gapsByMenu, menuBlockLabels } from "@/lib/content";
 
@@ -13,7 +14,7 @@ export function CasesDetail() {
         <h1 id="cases-title" className="eval-hero-h1">
           {C.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{C.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={C.hero.headlineSub} />
         <div className="eval-hero-badges">
           {C.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -45,7 +46,7 @@ export function CasesDetail() {
       <section className="eval-story">
         <span className="kicker">{C.story.kicker}</span>
         <h2>{C.story.title}</h2>
-        <p className="eval-lead">{C.story.body}</p>
+        <Prose className="eval-lead" text={C.story.body} />
       </section>
 
       {/* 4. 왜 실패했나 (3단계) */}
@@ -58,7 +59,7 @@ export function CasesDetail() {
               <span className="eval-step-num">{step.n}</span>
               <div>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <Prose text={step.body} />
               </div>
             </li>
           ))}
@@ -69,14 +70,14 @@ export function CasesDetail() {
       <section className="eval-story">
         <span className="kicker">{C.exception.kicker}</span>
         <h2>{C.exception.title}</h2>
-        <p className="eval-lead">{C.exception.body}</p>
+        <Prose className="eval-lead" text={C.exception.body} />
       </section>
 
       {/* 6. 한신 적용 (콜아웃) */}
       <section className="eval-decisive">
         <span className="kicker">{C.apply.kicker}</span>
         <h2>{C.apply.title}</h2>
-        <p>{C.apply.body}</p>
+        <Prose text={C.apply.body} />
       </section>
 
       {/* 7. 공론 질문 */}

@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { MessageSquareText } from "lucide-react";
 import { processSteps } from "@/lib/content";
 
@@ -14,7 +15,7 @@ export function ProcessSection() {
             <span className="step-number">{index + 1}</span>
             <step.icon aria-hidden="true" size={24} />
             <h3>{step.title}</h3>
-            <p>{step.body}</p>
+            <Prose text={step.body} />
           </article>
         ))}
       </div>

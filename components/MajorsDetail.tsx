@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { gapsByMenu, majorsPage as M, menuBlockLabels, simBlocksByMenu } from "@/lib/content";
@@ -15,7 +16,7 @@ export function MajorsDetail() {
         <h1 id="majors-title" className="eval-hero-h1">
           {M.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{M.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={M.hero.headlineSub} />
         <div className="eval-hero-badges">
           {M.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -47,7 +48,7 @@ export function MajorsDetail() {
       <section className="eval-story">
         <span className="kicker">{M.regionCheck.kicker}</span>
         <h2>{M.regionCheck.title}</h2>
-        <p className="eval-lead">{M.regionCheck.lead}</p>
+        <Prose className="eval-lead" text={M.regionCheck.lead} />
         <div className="sim-table-wrap">
           <table className="sim-table">
             <thead>
@@ -75,7 +76,7 @@ export function MajorsDetail() {
           {M.regionCheck.items.map((item) => (
             <article className="eval-support-card" key={item.title}>
               <h4>{item.title}</h4>
-              <p>{item.body}</p>
+              <Prose text={item.body} />
             </article>
           ))}
         </div>
@@ -93,7 +94,7 @@ export function MajorsDetail() {
               <span className="eval-step-num">{step.n}</span>
               <div>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <Prose text={step.body} />
               </div>
             </li>
           ))}
@@ -104,7 +105,7 @@ export function MajorsDetail() {
       <section className="eval-story">
         <span className="kicker">{M.trap.kicker}</span>
         <h2>{M.trap.title}</h2>
-        <p className="eval-figure-note">{M.trap.body}</p>
+        <Prose className="eval-figure-note" text={M.trap.body} />
       </section>
 
       {/* 5. 6기준 점검표 */}
@@ -112,7 +113,7 @@ export function MajorsDetail() {
         <section className="eval-story">
           <span className="kicker">{criteria.kicker}</span>
           <h2>{criteria.title}</h2>
-          <p className="eval-lead">{criteria.lead}</p>
+          <Prose className="eval-lead" text={criteria.lead} />
           <Fold title={`기준별 비교표 ${criteria.tables.length}개`}>
           <div className="sim-grid">
             {criteria.tables.map((t) => (
@@ -140,13 +141,13 @@ export function MajorsDetail() {
                     </tbody>
                   </table>
                 </div>
-                <p className="sim-interpretation">{t.interpretation}</p>
+                <Prose className="sim-interpretation" text={t.interpretation} />
                 <p className="sim-caption">{t.caption}</p>
               </article>
             ))}
           </div>
           </Fold>
-          <p className="eval-figure-note">{criteria.note}</p>
+          <Prose className="eval-figure-note" text={criteria.note} />
         </section>
       ) : null}
 
@@ -158,7 +159,7 @@ export function MajorsDetail() {
           {M.cards.items.map((card) => (
             <article className="eval-support-card" key={card.title}>
               <h4>{card.title}</h4>
-              <p>{card.body}</p>
+              <Prose text={card.body} />
             </article>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { requestsPage as Q } from "@/lib/content";
 
 export function RequestsDetail() {
@@ -8,7 +9,7 @@ export function RequestsDetail() {
         <h1 id="requests-title" className="eval-hero-h1">
           {Q.headline}
         </h1>
-        {Q.lead ? <p className="eval-hero-sub">{Q.lead}</p> : null}
+        {Q.lead ? <Prose className="eval-hero-sub" text={Q.lead} /> : null}
       </header>
 
       {Q.groups.map((g) => (

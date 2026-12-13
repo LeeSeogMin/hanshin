@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import Image from "next/image";
 import { FileSearch, FlaskConical, TriangleAlert } from "lucide-react";
@@ -17,7 +18,7 @@ export function EvaluationDetail() {
         <h1 id="evaluation-title" className="eval-hero-h1">
           {E.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{E.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={E.hero.headlineSub} />
         <div className="eval-hero-badges">
           {E.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -49,7 +50,7 @@ export function EvaluationDetail() {
       <section className="eval-story eval-detail-main" aria-labelledby="eval-peers-title">
         <span className="kicker">{E.peers.kicker}</span>
         <h2 id="eval-peers-title">{E.peers.title}</h2>
-        <p className="eval-lead">{E.peers.lead}</p>
+        <Prose className="eval-lead" text={E.peers.lead} />
         <div className="sim-table-wrap">
           <table className="sim-table">
             <thead>
@@ -79,7 +80,7 @@ export function EvaluationDetail() {
               <span className="eval-step-num">{fi + 1}</span>
               <div>
                 <h3>{f.label}</h3>
-                <p>{f.text}</p>
+                <Prose text={f.text} />
               </div>
             </li>
           ))}
@@ -99,7 +100,7 @@ export function EvaluationDetail() {
           핵심 분석 · 비슷한 대학과 비교(SDID)
         </span>
         <h2>한신대와 합성 비교군의 경쟁률 변화(합성 이중차분)</h2>
-        <p className="eval-lead">{detail.lead}</p>
+        <Prose className="eval-lead" text={detail.lead} />
 
         <figure className="analysis-figure">
           <div className="analysis-figure-heading">
@@ -139,7 +140,7 @@ export function EvaluationDetail() {
                   <card.icon aria-hidden="true" size={22} />
                 </span>
                 <h3>{card.title}</h3>
-                <p>{card.body}</p>
+                <Prose text={card.body} />
                 {evidence.length > 0 ? (
                   <details className="card-evidence">
                     <summary>근거 보기</summary>
@@ -147,7 +148,7 @@ export function EvaluationDetail() {
                       {evidence.map((item, ei) => (
                         <div className={`card-evidence-item ${item.tone}`} key={ei}>
                           <span className="card-evidence-grade">{item.grade}</span>
-                          <p>{item.detail}</p>
+                          <Prose text={item.detail} />
                           <small>
                             출처: {item.source}
                             {item.url ? (
@@ -177,7 +178,7 @@ export function EvaluationDetail() {
           <span className="kicker">{E.story.kicker}</span>
           <h3>한신대·평택대 경쟁률 비교</h3>
         </summary>
-        <p className="eval-lead">{E.story.lead}</p>
+        <Prose className="eval-lead" text={E.story.lead} />
         <figure className="eval-figure">
           <div className="eval-figure-scroll">
             <Image src={E.story.image} alt={E.story.imageAlt} width={1180} height={720} unoptimized />
@@ -197,7 +198,7 @@ export function EvaluationDetail() {
             </div>
           ))}
         </div>
-        <p className="eval-figure-note">{E.story.note}</p>
+        <Prose className="eval-figure-note" text={E.story.note} />
 
         {/* 3단 논리 — 펼치기 안(한신·평택 비교를 단계로 정리) */}
         <div className="eval-logic eval-logic-nested">
@@ -209,7 +210,7 @@ export function EvaluationDetail() {
                 <span className="eval-step-num">{step.n}</span>
                 <div>
                   <h3>{step.title}</h3>
-                  <p>{step.body}</p>
+                  <Prose text={step.body} />
                 </div>
               </li>
             ))}
@@ -227,7 +228,7 @@ export function EvaluationDetail() {
           {E.supporting.cards.map((card) => (
             <article className="eval-support-card" key={card.title}>
               <h4>{card.title}</h4>
-              <p>{card.body}</p>
+              <Prose text={card.body} />
             </article>
           ))}
         </div>

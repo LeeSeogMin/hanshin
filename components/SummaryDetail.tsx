@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import {
   sdidPlacebos,
@@ -101,7 +102,7 @@ export function SummaryDetail() {
         <h1 id="summary-title" className="eval-hero-h1">
           {S.title}
         </h1>
-        <p className="eval-lead">{S.lead}</p>
+        <Prose className="eval-lead" text={S.lead} />
         <nav className="summary-parts" aria-label="종합 페이지 구성">
           {S.parts.map((part) => (
             <a key={part.id} href={`#${part.id}`}>
@@ -286,7 +287,7 @@ export function SummaryDetail() {
               <strong>{b.value > 0 ? "+" : "−"}{Math.abs(b.value).toFixed(2)}</strong>
             </div>
           ))}
-          <p>{S.sdid.placeboNote}</p>
+          <Prose text={S.sdid.placeboNote} />
         </div>
         </Fold>
         <ul className="summary-points">
@@ -301,7 +302,7 @@ export function SummaryDetail() {
         <b>3</b>
         {S.parts[2].label}
       </h2>
-      <p className="summary-part-lead">{S.aptitudeLead}</p>
+      <Prose className="summary-part-lead" text={S.aptitudeLead} />
 
       {/* 그림 3 */}
       <section className="summary-sheet" aria-labelledby="summary-chart1">
@@ -401,7 +402,7 @@ export function SummaryDetail() {
         <span className="kicker">{S.verdict.kicker}</span>
         <h2>{S.verdict.title}</h2>
         {S.verdict.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
+          <Prose key={p} text={p} />
         ))}
         <p className="summary-links">
           {S.verdict.links.map((l) => (

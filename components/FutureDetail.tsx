@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Fold } from "@/components/Fold";
 import { Ban } from "lucide-react";
 import { aiOpinionReview as O, futurePage as F } from "@/lib/content";
@@ -11,7 +12,7 @@ export function FutureDetail() {
         <h1 id="future-title" className="eval-hero-h1">
           {F.hero.headline}
         </h1>
-        <p className="eval-hero-sub">{F.hero.headlineSub}</p>
+        <Prose className="eval-hero-sub" text={F.hero.headlineSub} />
         <div className="eval-hero-badges">
           {F.hero.badges.map((b) => (
             <span className={`eval-badge ${b.tone}`} key={b.label}>
@@ -43,7 +44,7 @@ export function FutureDetail() {
       <section className="eval-story">
         <span className="kicker">{F.shift.kicker}</span>
         <h2>{F.shift.title}</h2>
-        <p className="eval-figure-note">{F.shift.body}</p>
+        <Prose className="eval-figure-note" text={F.shift.body} />
       </section>
 
       {/* 4. AI 시대 진짜 역량 (3단계) */}
@@ -56,7 +57,7 @@ export function FutureDetail() {
               <span className="eval-step-num">{step.n}</span>
               <div>
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <Prose text={step.body} />
               </div>
             </li>
           ))}
@@ -67,7 +68,7 @@ export function FutureDetail() {
       <section className="eval-decisive">
         <span className="kicker">{F.strength.kicker}</span>
         <h2>{F.strength.title}</h2>
-        <p>{F.strength.body}</p>
+        <Prose text={F.strength.body} />
       </section>
 
       {/* 6. 잘하는 융합의 조건 */}
@@ -78,7 +79,7 @@ export function FutureDetail() {
           {F.howTo.cards.map((card) => (
             <article className="eval-support-card" key={card.title}>
               <h4>{card.title}</h4>
-              <p>{card.body}</p>
+              <Prose text={card.body} />
             </article>
           ))}
         </div>
@@ -102,7 +103,7 @@ export function FutureDetail() {
       <section className="eval-story">
         <span className="kicker">{O.kicker}</span>
         <h2>{O.title}</h2>
-        <p className="eval-lead">{O.lead}</p>
+        <Prose className="eval-lead" text={O.lead} />
         <Fold title="의견별 판정표 보기">
         <div className="sim-table-wrap">
           <table className="sim-table aptitude-options">
@@ -125,7 +126,7 @@ export function FutureDetail() {
           </table>
         </div>
         </Fold>
-        <p className="eval-lead values-note">{O.conclusion}</p>
+        <Prose className="eval-lead values-note" text={O.conclusion} />
       </section>
 
       {/* 8. 공론 질문 */}
