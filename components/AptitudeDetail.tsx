@@ -40,7 +40,7 @@ export function AptitudeDetail() {
         ))}
       </div>
 
-      {/* 3. 11개 대학 표 */}
+      {/* 3. 8개 대학 표 */}
       <section className="eval-story">
         <span className="kicker">{A.table.kicker}</span>
         <h2>{A.table.title}</h2>

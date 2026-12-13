@@ -180,7 +180,7 @@ export const summaryText = {
     links: [
       { href: "/evaluation", label: "계열제 평가" },
       { href: "/evaluation/recruit-mode", label: "계열·전공 모집 경쟁률" },
-      { href: "/evaluation/aptitude", label: "적성고사 폐지 11개 대학" },
+      { href: "/evaluation/aptitude", label: "적성고사 폐지 8개 대학" },
       { href: "/improvement", label: "전공운영 재설계" }
     ]
   }

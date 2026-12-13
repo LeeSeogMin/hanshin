@@ -81,7 +81,7 @@ export function SummaryDetail() {
       </p>
       <section className="summary-sheet" aria-labelledby="summary-composition">
         <span className="kicker">그림 5</span>
-        <h3 id="summary-composition">학과 구성을 감안한 기대 지원자 대비 2026학년도 실제 지원자 (적성고사 폐지 11개 대학)</h3>
+        <h3 id="summary-composition">학과 구성을 감안한 기대 지원자 대비 2026학년도 실제 지원자 (적성고사 폐지 8개 대학)</h3>
         <div className="prose-outline summary-caption">
           <p className="po-head">통제 방법: 같은 학과 구성의 대학이 수도권 평균만큼 움직였다면 지원자가 몇 명일지 계산해 실제와 비교합니다.</p>
           <ul>
@@ -95,7 +95,7 @@ export function SummaryDetail() {
           <CompositionTable />
         </Fold>
         <ul className="summary-points">
-          <li>한신의 2026학년도 기대 지원자는 10,179명이고 실제는 8,529명으로, 기대보다 16.2% 적습니다. 11개 대학 중 둘째로 낮고, 중앙값은 +6.4%입니다.</li>
+          <li>한신의 2026학년도 기대 지원자는 10,179명이고 실제는 8,529명으로, 기대보다 16.2% 적습니다. 8개 대학 중 둘째로 낮고, 중앙값은 +11.6%입니다.</li>
           <li>인문사회 비중으로 설명되는 몫을 빼도 설명되지 않는 부진이 남습니다. 그래서 「인문사회 단대가 주원인」이라는 설명은 약한 후보로 봅니다.</li>
           <li>다만 계열 평균 변화를 쓰므로 같은 계열 안의 학과별 수요 차이는 반영하지 못했습니다. 이 계산으로는 남은 차이의 크기만 확인했고, 원인을 정하려면 학과 단위 지원 자료를 따로 확인해야 합니다.</li>
         </ul>

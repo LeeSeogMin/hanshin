@@ -18,7 +18,7 @@ export function CompositionChart() {
         className="summary-chart cc-chart"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label="적성고사 폐지 11개 대학의 2026학년도 실제 지원자와 계열 구성으로 계산한 기대 지원자의 차이. 한신대 −16.2%로 11개 대학 중 둘째로 낮고, 중앙값은 +6.4%."
+        aria-label="적성고사 폐지 8개 대학의 2026학년도 실제 지원자와 계열 구성으로 계산한 기대 지원자의 차이. 한신대 −16.2%로 8개 대학 중 둘째로 낮고, 중앙값은 +11.6%."
       >
         {[-40, -20, 0, 20, 40].map((v) => (
           <g key={v}>
