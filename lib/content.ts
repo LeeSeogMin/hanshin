@@ -10,6 +10,7 @@ import {
   GraduationCap,
   History,
   LineChart,
+  TrendingDown,
   MessageSquareText,
   HelpCircle,
   Scale,
@@ -74,7 +75,7 @@ export const menuItems = [
   }
 ];
 
-export type EvaluationSubKey = "effect" | "aptitude" | "cases";
+export type EvaluationSubKey = "effect" | "recruit" | "aptitude" | "cases";
 
 export const evaluationSubItems = [
   {
@@ -83,6 +84,13 @@ export const evaluationSubItems = [
     label: "계열제효과평가",
     description: "계열제 평가 결과를 제시합니다.",
     icon: BarChart3
+  },
+  {
+    key: "recruit" as const,
+    href: "/evaluation/recruit-mode",
+    label: "계열·전공 모집 경쟁률",
+    description: "2022~2027학년도 계열 단위 전형과 전공 단위 전형의 경쟁률을 비교합니다.",
+    icon: TrendingDown
   },
   {
     key: "aptitude" as const,

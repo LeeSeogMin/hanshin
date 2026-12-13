@@ -2343,7 +2343,7 @@ h2 {
 .summary-cell-t3 { background: var(--surface-muted); }
 .summary-cell-t4 { background: var(--green-soft); }
 .summary-cell-t5 { background: #b9dccf; }
-.summary-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+.summary-parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
 .summary-parts a {
   display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center;
   padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
@@ -2392,3 +2392,17 @@ h2 {
   .site-header, .mobile-nav, .footer { display: none; }
   .summary-sheet { break-inside: avoid; break-after: page; border: 0; }
 }
+
+/* 계열 단위 대 전공 단위 모집 경쟁률 그래프 */
+.rm-line-jeongong { fill: none; stroke: var(--teal-dark); stroke-width: 3; stroke-dasharray: 8 5; }
+.rm-dot-jeongong { fill: var(--surface); stroke: var(--teal-dark); stroke-width: 2.5; }
+.rm-val { font-size: 15px; font-weight: 700; }
+.rm-val-gyeyeol { fill: var(--rose); }
+.rm-val-jeongong { fill: var(--teal-dark); }
+.rm-end-jeongong { fill: var(--teal-dark); font-weight: 800; }
+.rm-table { min-width: 560px; max-width: 820px; }
+.rm-table td small { color: var(--muted); font-size: 14px; }
+.rm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 4px 0 10px; color: var(--ink); font-size: 16px; }
+.rm-legend i { display: inline-block; width: 28px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 4px solid var(--rose); }
+.rm-legend i.dash { border-top: 3px dashed var(--teal-dark); }
+.summary-sheet .sim-table-wrap { margin-top: 18px; }

@@ -127,11 +127,12 @@ export const summaryText = {
   eyebrow: "종합",
   title: "한신대 경쟁률 비교",
   lead:
-    "한신 경쟁률을 세 기준과 비교했습니다. ① 경기 남부 비교 대학 8곳 ② 19개 대학의 경쟁률을 가중 결합한 가상의 비교 대학 ③ 적성고사를 함께 없앤 경기 남부 대학 5곳.",
+    "한신 경쟁률을 세 기준과 비교했습니다. ① 경기 남부 비교 대학 8곳 ② 19개 대학의 경쟁률을 가중 결합한 가상의 비교 대학 ③ 적성고사를 함께 없앤 경기 남부 대학 5곳. ④에서는 한신 안에서 계열 단위로 뽑은 전형과 전공 단위로 뽑은 전형의 경쟁률을 비교했습니다.",
   parts: [
     { id: "part-trend", n: "1", label: "경기 남부 비교 대학과 비교", sub: "경쟁률 추이 2016~2026학년도" },
     { id: "part-sdid", n: "2", label: "가상의 비교 대학과 비교", sub: "합성 이중차분(SDID) 분석" },
-    { id: "part-aptitude", n: "3", label: "적성고사를 함께 폐지한 경기 남부 대학과 비교", sub: "지원자 수 변화" }
+    { id: "part-aptitude", n: "3", label: "적성고사를 함께 폐지한 경기 남부 대학과 비교", sub: "지원자 수 변화" },
+    { id: "part-recruit", n: "4", label: "한신 안에서 계열 단위 모집과 전공 단위 모집 비교", sub: "수시 전형 묶음별 경쟁률" }
   ],
   trend: {
     kicker: "그림 1",
@@ -177,6 +178,7 @@ export const summaryText = {
     ],
     links: [
       { href: "/evaluation", label: "계열제 평가" },
+      { href: "/evaluation/recruit-mode", label: "계열·전공 모집 경쟁률" },
       { href: "/evaluation/aptitude", label: "적성고사 폐지 11개 대학" },
       { href: "/improvement", label: "전공운영 재설계" }
     ]

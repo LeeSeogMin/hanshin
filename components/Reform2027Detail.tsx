@@ -234,14 +234,14 @@ export function Reform2027Detail() {
 
       <section className="eval-story" aria-labelledby="reform-review-diff-title">
         <span className="kicker">타당성 검토 ③ · 잠정</span>
-        <h2 id="reform-review-diff-title">현행 입학정원과 개편안 대조</h2>
+        <h2 id="reform-review-diff-title">2025학년도 입학정원과 개편안 대조</h2>
         <p className="eval-lead">
-          현행 28개 전공의 입학정원을 개편안의 분야별로 다시 합산했습니다. 이 합산대로면 신설 가용 정원 54명과
-          자유전공 증원 20명은 인문 분야만이 아니라 경영경제와 AI 분야에서도 나옵니다.
+          전공별 입학정원을 확인할 수 있는 가장 최근 값은 2025학년도 28개 전공의 정원입니다. 이 정원을 개편안의 분야별로 다시
+          합산하면, 신설 가용 정원 54명은 인문 분야만이 아니라 경영경제와 AI 분야에서도 나옵니다.
         </p>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table reform-review-table">
-            <thead><tr><th scope="col">분야</th><th scope="col">현행 전공</th><th scope="col">현행</th><th scope="col">개편안</th><th scope="col">차이</th></tr></thead>
+            <thead><tr><th scope="col">분야</th><th scope="col">2025학년도 전공</th><th scope="col">2025학년도</th><th scope="col">개편안</th><th scope="col">차이</th></tr></thead>
             <tbody>
               {reviewQuotaDiff.map(([field, majors, now, plan]) => (
                 <tr key={field}>
@@ -254,9 +254,12 @@ export function Reform2027Detail() {
           </table>
         </div>
         <p className="reform-note">
-          현행 입학정원은 2026학년도 전공 배정 그림에서 읽은 값입니다. 개편안 표에 이름이 없는 IT경영학·글로벌비즈니스학은
-          경영경제에, 금융공학·빅데이터융합학은 AI·공학에 넣었으며 이 분류는 가정입니다. IT경영학과 글로벌비즈니스학의
-          현행 입학정원 합은 53명이고, 개편안이 두 전공을 어떻게 처리하는지는 본부 확인이 필요합니다.
+          2025학년도 전공별 입학정원은 전공 배정 그림에서 읽은 값이고, 계열 합계는 대학알리미 2025학년도 공시와 같습니다.
+          2026학년도에는 자유전공학부가 이미 120명이고 AI 관련 정원은 325명(AI·SW계열 215, AI시스템반도체학 32, 첨단융합계열 78)입니다.
+          그래서 2026학년도와 비교하면 개편안의 자유전공은 현행과 같고, AI·공학은 20명 적습니다. 2026학년도는 전공별 정원이 공시되지
+          않아 나머지 분야는 대조하지 못했습니다. 개편안 표에 이름이 없는 IT경영학·글로벌비즈니스학은 경영경제에, 금융공학·빅데이터융합학은
+          AI·공학에 넣었으며 이 분류는 가정입니다. IT경영학과 글로벌비즈니스학의 2025학년도 입학정원 합은 53명이고, 개편안이 두 전공을 어떻게
+          처리하는지는 본부 확인이 필요합니다.
         </p>
       </section>
 
@@ -279,10 +282,7 @@ export function Reform2027Detail() {
         <ul className="summary-points">
           {reviewStops.map((item) => <li key={item}>{item}</li>)}
         </ul>
-        <h3 className="reform-sub">양쪽 주장에 남은 공백</h3>
-        <ul className="summary-points">
-          {reviewGaps.map(([who, gap]) => <li key={who}><strong>{who}</strong>: {gap}</li>)}
-        </ul>
+        <p>{reviewGaps}</p>
         <p className="reform-note">
           이 검토는 잠정입니다. 개편안 원문, 정부 사업 공고문, 전공별 재학 지속 자료가 확보되면 다시 판정합니다.
         </p>
