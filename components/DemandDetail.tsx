@@ -68,9 +68,11 @@ export function DemandDetail({ page }: DemandDetailProps) {
 
       {/* 5. 근거 자료 */}
       {page.sources.items.length > 0 ? (
-      <section className="eval-story demand-sources">
-        <span className="kicker">{page.sources.kicker}</span>
-        <h2>{page.sources.title}</h2>
+      <details className="fold-block demand-sources">
+        <summary className="fold-summary">
+          <span className="kicker">{page.sources.kicker}</span>
+          <h3>{page.sources.title}</h3>
+        </summary>
         <ul className="demand-source-list">
           {page.sources.items.map((item) => (
             <li key={item.name}>
@@ -88,7 +90,7 @@ export function DemandDetail({ page }: DemandDetailProps) {
             </li>
           ))}
         </ul>
-      </section>
+      </details>
       ) : null}
 
       {page.surveyForm ? (

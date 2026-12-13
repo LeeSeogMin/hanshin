@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import { BookOpen, TriangleAlert } from "lucide-react";
 import { gapsByMenu, improvementPage as I, menuBlockLabels, type ImprovementSubKey } from "@/lib/content";
 
@@ -46,8 +47,8 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
             <h4>{I.incremental.framing.title}</h4>
             <p>{I.incremental.framing.body}</p>
           </article>
+          <Fold title={I.incremental.how.title}>
           <div className="eval-howmodeled">
-            <h4>{I.incremental.how.title}</h4>
             <dl className="eval-glossary-list">
               {I.incremental.how.items.map((it) => (
                 <div className="eval-glossary-item" key={it.term}>
@@ -57,6 +58,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
               ))}
             </dl>
           </div>
+          </Fold>
         </section>
       ) : null}
 
@@ -150,8 +152,8 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
               ))}
             </div>
             {I.sims.howModeled ? (
+              <Fold title={I.sims.howModeled.title}>
               <div className="eval-howmodeled">
-                <h4>{I.sims.howModeled.title}</h4>
                 <dl className="eval-glossary-list">
                   {I.sims.howModeled.items.map((it) => (
                     <div className="eval-glossary-item" key={it.term}>
@@ -161,17 +163,20 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
                   ))}
                 </dl>
               </div>
+              </Fold>
             ) : null}
             <p className="eval-figure-note">{I.sims.caveat}</p>
           </section>
 
-          {/* 용어 풀이 */}
-          <section className="eval-glossary">
-            <span className="kicker">
-              <BookOpen aria-hidden="true" size={15} />
-              {I.glossary.kicker}
-            </span>
-            <h2>{I.glossary.title}</h2>
+          {/* 용어 풀이 (접기) */}
+          <details className="fold-block eval-glossary">
+            <summary className="fold-summary">
+              <span className="kicker">
+                <BookOpen aria-hidden="true" size={15} />
+                {I.glossary.kicker}
+              </span>
+              <h3>{I.glossary.title}</h3>
+            </summary>
             <dl className="eval-glossary-list">
               {I.glossary.items.map((g) => (
                 <div className="eval-glossary-item" key={g.term}>
@@ -180,7 +185,7 @@ export function ImprovementDetail({ activeKey }: ImprovementDetailProps) {
                 </div>
               ))}
             </dl>
-          </section>
+          </details>
 
           {/* 핵심 카드 */}
           <section className="eval-story">

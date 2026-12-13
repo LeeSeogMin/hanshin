@@ -75,7 +75,7 @@ export function IssueDetail({ menuKey }: IssueDetailProps) {
           <div className="analysis-figure-scroll">
             <Image
               src="/images/evaluation-competition-analysis.svg"
-              alt="한신대와 합성 비교군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
+              alt="한신대와 합성 비교군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 도입 연도별 추정값을 보여주는 그래프"
               width={1600}
               height={1040}
               priority

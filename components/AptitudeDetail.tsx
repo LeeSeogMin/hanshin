@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { aptitudePage as A } from "@/lib/content";
 
@@ -64,11 +65,13 @@ export function AptitudeDetail() {
             </tbody>
           </table>
         </div>
+        <Fold title="표 읽는 법과 주의 사항">
         <ul className="aptitude-notes">
           {A.table.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
         </ul>
+        </Fold>
       </section>
 
       {/* 4. 최근 입시 — 단계 카드 */}
@@ -93,6 +96,7 @@ export function AptitudeDetail() {
         <span className="kicker">{A.changes.kicker}</span>
         <h2>{A.changes.title}</h2>
         <p className="eval-lead">{A.changes.lead}</p>
+        <Fold title="대학별 전형 변화 보기">
         <div className="aptitude-cards">
           {A.changes.cards.map((c) => (
             <article className="aptitude-card" key={c.name}>
@@ -112,6 +116,7 @@ export function AptitudeDetail() {
             </article>
           ))}
         </div>
+        </Fold>
       </section>
 
       {/* 6. 공통점 (콜아웃) */}

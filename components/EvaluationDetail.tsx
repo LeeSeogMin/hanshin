@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import Image from "next/image";
 import { FileSearch, FlaskConical, TriangleAlert } from "lucide-react";
 import { cardEvidenceByMenu, evaluationPage as E, sections } from "@/lib/content";
@@ -6,7 +7,7 @@ export function EvaluationDetail() {
   const detail = sections.evaluation;
   const detailEvidence = cardEvidenceByMenu.evaluation;
   const detailCaption =
-    "data.xlsx 전국 패널을 1차 원자료로 SDID(19개 대학의 경쟁률을 가중 결합한 ‘합성 비교군’)를 직접 재현한 결과입니다. 비교군보다 더 떨어진 방향은 일치하지만(점추정 −1.4~−2.2, 2016~2026학년도·본교 값 기준), 2022학년도 차이(−0.94)는 계열제 이전 변동 범위(−1.10 ~ +0.89) 안이고 2023~2026학년도 차이(−2.14 ~ −3.35)는 그 범위 밖입니다. 같은 해 바뀐 전형과 나뉘지 않아 이 그래프로 계열제의 몫과 인과는 판정하지 않습니다. 2023년 이후 한신의 상대적 회복 부진에서 계열제는 1순위 원인 후보이나, 원인인지와 영향의 크기는 판정하지 못했습니다.";
+    "대학알리미 전국 자료로 SDID(19개 대학의 경쟁률을 가중 결합한 ‘합성 비교군’)를 추정한 결과입니다. 비교군보다 더 떨어진 방향은 일치하지만(점추정 −1.4~−2.2, 2016~2026학년도·본교 값 기준), 2022학년도 차이(−0.94)는 계열제 이전 변동 범위(−1.10 ~ +0.89) 안이고 2023~2026학년도 차이(−2.14 ~ −3.35)는 그 범위 밖입니다. 같은 해 바뀐 전형과 나뉘지 않아 이 그래프로 계열제의 몫과 인과는 판정하지 않습니다. 2023년 이후 한신의 상대적 회복 부진에서 계열제는 1순위 원인 후보이나, 원인인지와 영향의 크기는 판정하지 못했습니다.";
 
   return (
     <section className="detail-section eval-page" aria-labelledby="evaluation-title">
@@ -71,7 +72,7 @@ export function EvaluationDetail() {
             </tbody>
           </table>
         </div>
-        <h3>{E.peers.findingsTitle}</h3>
+        <Fold title={`${E.peers.findingsTitle} · 주의 사항`}>
         <ol className="eval-logic-steps">
           {E.peers.findings.map((f, fi) => (
             <li className="eval-logic-step" key={fi}>
@@ -88,6 +89,7 @@ export function EvaluationDetail() {
             <li key={c}>{c}</li>
           ))}
         </ul>
+        </Fold>
       </section>
 
       {/* 3. 핵심 분석 — SDID (메인·펼침) */}
@@ -97,10 +99,6 @@ export function EvaluationDetail() {
           핵심 분석 · 비슷한 대학과 비교(SDID)
         </span>
         <h2>한신대와 합성 비교군의 경쟁률 변화(합성 이중차분)</h2>
-        <p className="eval-detail-note">
-          여기서부터는 방법론 용어(SDID·합성 비교군·플라시보 등)가 포함된 정밀 분석입니다. 같은 내용을 분석 결과로
-          본 ‘한신·평택 비교’는 아래에 접어 두었습니다.
-        </p>
         <p className="eval-lead">{detail.lead}</p>
 
         <figure className="analysis-figure">
@@ -111,7 +109,7 @@ export function EvaluationDetail() {
           <div className="analysis-figure-scroll">
             <Image
               src="/images/evaluation-competition-analysis.svg"
-              alt="한신대와 합성 비교군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 처치연도별 시간 플라시보를 보여주는 직접검증 그래프"
+              alt="한신대와 합성 비교군(SDID)의 2016~2026 경쟁률 추이, 사양별 효과 추정치와 신뢰구간, 가짜 도입 연도별 추정값을 보여주는 그래프"
               width={1600}
               height={1040}
               priority
@@ -131,6 +129,7 @@ export function EvaluationDetail() {
           ))}
         </div>
 
+        <Fold title="해석 카드와 근거">
         <div className="content-grid">
           {detail.cards.map((card, ci) => {
             const evidence = detailEvidence[ci] ?? [];
@@ -169,6 +168,7 @@ export function EvaluationDetail() {
             );
           })}
         </div>
+        </Fold>
       </section>
 
       {/* 4. 한신·평택 쉬운 비교 (접기) — 아래 3단 논리의 그림 근거 */}

@@ -37,7 +37,7 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
           </a>
           <a className={activeKey === "summary" ? "nav-button active" : "nav-button"} href="/summary">
             <LayoutDashboard aria-hidden="true" size={18} />
-            종합
+            계열제 요약
           </a>
           {menuItems.map((item) => (
             <a key={item.key} className={item.key === activeKey ? "nav-button active" : "nav-button"} href={item.href}>
@@ -79,7 +79,7 @@ export function SiteHeader({ activeKey, boardActive = false, requestsActive = fa
             onClick={closeMobile}
           >
             <LayoutDashboard aria-hidden="true" size={18} />
-            <span>종합</span>
+            <span>계열제 요약</span>
           </a>
           {menuItems.map((item) => (
             <a

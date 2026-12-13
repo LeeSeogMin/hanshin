@@ -31,7 +31,7 @@ export function RecruitModeDetail() {
         <ul className="summary-points">
           <li>같은 4개 전형을 계열 단위로 바꾼 2023학년도에 경쟁률이 7.70에서 4.85로 내려갔습니다. 같은 해 전공 단위 전형은 5.52에서 5.96으로 올랐습니다.</li>
           <li>2023~2027학년도 5년 동안 해마다 계열 단위 전형의 경쟁률이 전공 단위 전형보다 낮았습니다. 차이는 2025학년도에 −0.46까지 줄었다가 2027학년도에 −3.08로 커졌습니다.</li>
-          <li>비인기 전공은 배정 단계에서도 채워지지 않았습니다. 2026학년도 전공 배정에서 신학은 입학정원 45명에 14명, 독일어문화학은 26명에 16명이 배정됐습니다(그림 판독치).</li>
+          <li>비인기 전공은 배정 단계에서도 채워지지 않았습니다. 2025학년도 입학생 전공 배정에서 27개 전공 중 13개가 입학정원에 못 미쳤고, 가장 적은 전공은 입학정원의 31%였습니다(그림 판독치).</li>
         </ul>
       </section>
 
@@ -68,7 +68,7 @@ export function RecruitModeDetail() {
         </p>
         <p className="summary-links">
           <a href="/evaluation">계열제효과평가</a>
-          <a href="/improvement/reform2027">2027개편안</a>
+          <a href="/improvement/reform2027">2027 개편안</a>
         </p>
       </section>
     </section>

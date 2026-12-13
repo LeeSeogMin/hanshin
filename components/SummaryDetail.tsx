@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import {
   sdidPlacebos,
   sdidSeries,
@@ -271,8 +272,8 @@ export function SummaryDetail() {
             ))}
           </svg>
         </div>
+        <Fold title={S.sdid.placeboTitle}>
         <div className="summary-placebo">
-          <h4>{S.sdid.placeboTitle}</h4>
           {sdidPlacebos.map((b) => (
             <div key={b.year} className={`placebo-row${b.actual ? " actual" : ""}${b.star ? " star" : ""}`}>
               <span>{b.year}</span>
@@ -287,6 +288,7 @@ export function SummaryDetail() {
           ))}
           <p>{S.sdid.placeboNote}</p>
         </div>
+        </Fold>
         <ul className="summary-points">
           {S.sdid.points.map((p) => (
             <li key={p}>{p}</li>
@@ -385,7 +387,9 @@ export function SummaryDetail() {
           경쟁률 = 지원 건수 ÷ 모집인원(진학어플라이 최종 경쟁률, 정원외 3종 제외, 전공 단위 쪽에 체육실기 포함). 2022학년도 계열 단위 값은 2023학년도에 계열 단위로 바뀐 4개 전형의 전환 전 값입니다.
         </p>
         <RecruitModeChart />
-        <RecruitModeTable />
+        <Fold title="표로 보기 (지원 건수 ÷ 모집인원)">
+          <RecruitModeTable />
+        </Fold>
         <ul className="summary-points">
           <li>같은 4개 전형을 계열 단위로 바꾼 2023학년도에 경쟁률이 7.70에서 4.85로 내려갔고, 같은 해 전공 단위 전형은 5.52에서 5.96으로 올랐습니다.</li>
           <li>2023~2027학년도 5년 동안 해마다 계열 단위 전형의 경쟁률이 전공 단위 전형보다 낮았습니다(차이 −0.46 ~ −3.08).</li>

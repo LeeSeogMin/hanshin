@@ -237,6 +237,7 @@ h1 {
 
 .hero-copy .hero-attribution {
   margin: 0 0 14px;
+  color: #b91c1c;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -2406,3 +2407,24 @@ h2 {
 .rm-legend i { display: inline-block; width: 28px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 4px solid var(--rose); }
 .rm-legend i.dash { border-top: 3px dashed var(--teal-dark); }
 .summary-sheet .sim-table-wrap { margin-top: 18px; }
+
+/* 이공계 대 인문사회 입학정원 그래프 */
+.sq-hss-line { fill: none; stroke: var(--rose); stroke-width: 4; stroke-linejoin: round; }
+.sq-stem-line { fill: none; stroke: var(--teal-dark); stroke-width: 3; stroke-dasharray: 8 5; }
+.sq-free-line { fill: none; stroke: #8a7a3a; stroke-width: 2.4; stroke-dasharray: 2 4; }
+.sq-hss-dot { fill: var(--surface); stroke: var(--rose); stroke-width: 2.5; }
+.sq-stem-dot { fill: var(--surface); stroke: var(--teal-dark); stroke-width: 2.5; }
+.sq-free-dot { fill: var(--surface); stroke: #8a7a3a; stroke-width: 2.5; }
+.sq-hss-val, .sq-hss-end { fill: var(--rose); font-weight: 800; }
+.sq-stem-val, .sq-stem-end { fill: var(--teal-dark); font-weight: 800; }
+.sq-free-val, .sq-free-end { fill: #6b5a2a; font-weight: 800; }
+.rm-legend i.sq-key-hss { border-top: 4px solid var(--rose); }
+.rm-legend i.sq-key-stem { border-top: 3px dashed var(--teal-dark); }
+.rm-legend i.sq-key-free { border-top: 3px dotted #8a7a3a; }
+
+/* 접기 블록(섹션 안) */
+.fold-inline { margin-top: 18px; }
+.fold-inline > .fold-summary { padding: 12px 16px; }
+.fold-inline > .fold-summary h3 { margin: 0; font-size: 17px; }
+.fold-body > :first-child { margin-top: 0; }
+.fold-body .sim-table-wrap, .fold-body .summary-chart-wrap { margin-top: 4px; }

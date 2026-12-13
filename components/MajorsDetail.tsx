@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { gapsByMenu, majorsPage as M, menuBlockLabels, simBlocksByMenu } from "@/lib/content";
 
@@ -69,6 +70,7 @@ export function MajorsDetail() {
             </tbody>
           </table>
         </div>
+        <Fold title="세부 해석">
         <div className="eval-support-grid">
           {M.regionCheck.items.map((item) => (
             <article className="eval-support-card" key={item.title}>
@@ -77,6 +79,7 @@ export function MajorsDetail() {
             </article>
           ))}
         </div>
+        </Fold>
         <p className="sim-caption">{M.regionCheck.source}</p>
       </section>
 
@@ -110,6 +113,7 @@ export function MajorsDetail() {
           <span className="kicker">{criteria.kicker}</span>
           <h2>{criteria.title}</h2>
           <p className="eval-lead">{criteria.lead}</p>
+          <Fold title={`기준별 비교표 ${criteria.tables.length}개`}>
           <div className="sim-grid">
             {criteria.tables.map((t) => (
               <article className="sim-card" key={t.title}>
@@ -141,6 +145,7 @@ export function MajorsDetail() {
               </article>
             ))}
           </div>
+          </Fold>
           <p className="eval-figure-note">{criteria.note}</p>
         </section>
       ) : null}

@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import { Ban } from "lucide-react";
 import { aiOpinionReview as O, futurePage as F } from "@/lib/content";
 
@@ -102,6 +103,7 @@ export function FutureDetail() {
         <span className="kicker">{O.kicker}</span>
         <h2>{O.title}</h2>
         <p className="eval-lead">{O.lead}</p>
+        <Fold title="의견별 판정표 보기">
         <div className="sim-table-wrap">
           <table className="sim-table aptitude-options">
             <thead>
@@ -122,6 +124,7 @@ export function FutureDetail() {
             </tbody>
           </table>
         </div>
+        </Fold>
         <p className="eval-lead values-note">{O.conclusion}</p>
       </section>
 

@@ -1,3 +1,4 @@
+import { Fold } from "@/components/Fold";
 import { TriangleAlert } from "lucide-react";
 import { valuesPage as V } from "@/lib/content";
 
@@ -76,6 +77,7 @@ export function ValuesDetail() {
       <section className="eval-logic">
         <span className="kicker">{V.logic.kicker}</span>
         <h2>{V.logic.title}</h2>
+        <Fold title="단계별 주장과 근거 보기">
         <ol className="eval-logic-steps">
           {V.logic.steps.map((step) => (
             <li className="eval-logic-step" key={step.n}>
@@ -87,6 +89,7 @@ export function ValuesDetail() {
             </li>
           ))}
         </ol>
+        </Fold>
       </section>
 
       {/* 5. 시간 차이·양측 비교 */}
