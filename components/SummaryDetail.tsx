@@ -15,7 +15,6 @@ export function SummaryDetail() {
         <h1 id="summary-title" className="eval-hero-h1">
           {S.title}
         </h1>
-        <Prose className="eval-lead" text={S.lead} />
         <nav className="summary-parts" aria-label="종합 페이지 구성">
           {S.parts.map((part) => (
             <a key={part.id} href={`#${part.id}`}>
@@ -79,7 +78,7 @@ export function SummaryDetail() {
         {S.parts[4].label}
       </h2>
       <p className="summary-part-lead">
-        계열제는 인문사회 전공만으로는 지원자를 충분히 모으기 어렵다는 판단에서 시행됐습니다. 그래서 이 분석에서는 인문사회 전공의 경쟁력이 실제로 낮은지 검토했습니다. 먼저 계열 단위 전형을 빼고 전공 단위로 뽑는 전형만으로 한신의 인문사회·공학·자연과학 경쟁률을 비교했습니다. 이어서 한신의 계열별 경쟁률을 수도권 대학의 같은 계열과 비교하고, 학과 구성의 영향을 빼고도 한신 지원자가 기대보다 적은지 확인했습니다.
+        계열제는 인문사회 전공만으로는 지원자를 충분히 모으기 어렵다는 판단에서 시행됐습니다.
       </p>
       <section className="summary-sheet" aria-labelledby="summary-major-unit">
         <span className="kicker">표 5</span>

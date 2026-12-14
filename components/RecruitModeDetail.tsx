@@ -9,7 +9,7 @@ export function RecruitModeDetail() {
         <h1 id="recruit-mode-title" className="eval-hero-h1">계열 단위 모집과 전공 단위 모집의 경쟁률</h1>
         <p className="eval-hero-sub">
           계열제의 목적은 인기 전공과 비인기 전공을 한 모집 단위에 섞어 전체 경쟁률을 높이는 것입니다. 한신은 2023학년도부터
-          수시 일부 전형만 계열 단위로 뽑고 나머지 전형은 전공 단위로 뽑아 왔습니다. 두 묶음의 경쟁률을 2022~2027학년도에 걸쳐 비교했습니다.
+          수시 일부 전형만 계열 단위로 뽑고 나머지 전형은 전공 단위로 뽑아 왔습니다.
         </p>
       </header>
 

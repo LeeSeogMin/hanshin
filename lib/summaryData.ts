@@ -126,8 +126,6 @@ export const sdidPlacebos: { year: string; value: number; actual?: boolean; star
 export const summaryText = {
   eyebrow: "계열제 요약",
   title: "한신대 경쟁률 비교",
-  lead:
-    "한신 경쟁률을 세 기준과 비교했습니다. ① 경기 남부 비교 대학 8곳 ② 19개 대학의 경쟁률을 가중 결합한 가상의 비교 대학 ③ 적성고사를 함께 없앤 경기 남부 대학 5곳. ④에서는 한신 안에서 계열 단위로 뽑은 전형과 전공 단위로 뽑은 전형의 경쟁률을, ⑤에서는 인문사회 전공의 경쟁력을 전공 단위 전형의 계열별 경쟁률, 수도권 대학과의 계열별 비교, 학과 구성을 감안한 기대 지원자로 검토했습니다.",
   parts: [
     { id: "part-trend", n: "1", label: "한신대·경기 남부 8개 대학 경쟁률 비교", sub: "경쟁률 추이 2016~2026학년도" },
     { id: "part-sdid", n: "2", label: "합성 이중차분 분석(SDID)", sub: "19개 대학을 가중 결합한 가상의 비교 대학과 비교" },

@@ -63,9 +63,6 @@ export function Reform2027Detail() {
       <section className="eval-story" aria-labelledby="reform-problems-title">
         <span className="kicker">잠정</span>
         <h2 id="reform-problems-title">1안·2안의 문제</h2>
-        <p className="eval-lead">
-          개편안 원문은 배포되지 않아, 발표 내용을 옮긴 자료로 검토했습니다. 근거는 아래 구성요소별 평가와 근거 ①~③에 있습니다.
-        </p>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table">
             <caption className="sr-only">2027 개편안 1안·2안의 문제</caption>
@@ -86,8 +83,8 @@ export function Reform2027Detail() {
         <span className="kicker">잠정</span>
         <h2 id="reform-review-direction-title">구성요소별 평가</h2>
         <p className="eval-lead">
-          개편안을 여덟 구성요소로 나누어 계열제 평가 등 기존 분석과 대조했습니다. 근거가 없거나 부족한 구성요소가 넷, 기존 분석과 맞거나
-          충돌하지 않는 구성요소가 둘, 현행과 같은 구성요소가 하나, 확인할 수 없는 구성요소가 하나입니다. 근거는 아래 그래프와 표에 있습니다.
+          개편안의 여덟 구성요소 가운데 근거가 없거나 부족한 구성요소가 넷, 기존 분석과 맞거나 충돌하지 않는 구성요소가 둘, 현행과 같은
+          구성요소가 하나, 확인할 수 없는 구성요소가 하나입니다.
         </p>
         <div className="sim-table-wrap">
           <table className="sim-table reform-table reform-review-table">
