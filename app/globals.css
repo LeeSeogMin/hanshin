@@ -2347,20 +2347,30 @@ h2 {
 .summary-cell-t3 { background: var(--surface-muted); }
 .summary-cell-t4 { background: var(--green-soft); }
 .summary-cell-t5 { background: #b9dccf; }
-.summary-parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+.summary-parts {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 18px;
+  padding: 14px; border-radius: 12px; background: var(--surface-muted);
+}
 .summary-parts a {
   display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center;
-  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface); color: var(--ink); text-decoration: none;
 }
+.summary-parts a:hover { border-color: var(--teal-dark); }
 .summary-parts a b, .summary-part-title b {
   display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
   background: var(--teal-dark); color: #fff; font-size: 15px;
 }
-.summary-parts a b { grid-row: span 2; }
-.summary-parts a span { font-weight: 800; font-size: 16px; }
-.summary-parts a small { color: var(--muted); font-size: 15px; }
-.summary-part-title { display: flex; align-items: center; gap: 10px; margin: 44px 0 0; font-size: 24px; scroll-margin-top: 90px; }
+.summary-parts a b {
+  grid-row: span 2; width: 24px; height: 24px; font-size: 13px;
+  background: transparent; color: var(--teal-dark); border: 1.5px solid var(--teal-dark);
+}
+.summary-parts a span { font-weight: 700; font-size: 15px; }
+.summary-parts a small { color: var(--muted); font-size: 14px; }
+.summary-part-title, .eval-page h2.summary-part-title {
+  display: flex; align-items: center; gap: 10px; margin: 48px 0 0; padding-top: 28px;
+  border-top: 2px solid var(--line); font-size: 24px; scroll-margin-top: 90px;
+}
 .summary-part-lead { max-width: 900px; margin: 10px 0 0; color: var(--muted); font-size: 18px; line-height: 1.7; }
 .summary-part-title + .summary-sheet { margin-top: 14px; }
 .summary-sheet h3 { margin: 4px 0 0; font-size: 24px; }
