@@ -139,7 +139,7 @@ export function OverviewDetail() {
                     {overviewValuesRows.map((r) => (
                       <tr key={r.issue}>
                         <th scope="row">{r.issue}</th>
-                        <td>{r.point}</td>
+                        <td className={"strong" in r && r.strong ? "ov-strong" : undefined}>{r.point}</td>
                       </tr>
                     ))}
                   </tbody>

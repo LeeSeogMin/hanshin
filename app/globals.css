@@ -2400,6 +2400,7 @@ h2 {
 .ov-figure { margin: 16px 0 4px; }
 .ov-note { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line, #ddd); border-radius: 8px; font-size: 16px; line-height: 1.65; }
 .ov-note b { margin-right: 10px; }
+.ov-strong { font-weight: 700; color: var(--teal-dark); }
 .ov-group-row th { background: var(--green-soft); font-weight: 800; text-align: left; }
 .ov-cols.ov-cols-one { grid-template-columns: 1fr; }
 .ov-more { margin: 16px 0 0; font-size: 16px; color: var(--muted); }
