@@ -250,7 +250,7 @@ export function OverviewDetail() {
           </table>
         </div>
         <p className="ov-more">
-          자세한 내용은 여기를 참조 바랍니다 → <a href="/future">AI 시대 미래전략</a>
+          자세한 내용은 여기를 참조 바랍니다 → <a href="/future">AI 시대 미래전략</a> · <a href="/improvement/reform2027">2027 개편안</a>
         </p>
       </section>
     </section>

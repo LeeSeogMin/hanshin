@@ -4,7 +4,7 @@ import { StemQuotaChart } from "@/components/StemQuotaChart";
 import { freeChoice2025 } from "@/lib/stemQuotaData";
 import {
   proposalComparison, proposalOne, proposalTwo, proposalTwoAdmission,
-  reviewDirection, reviewExternal, reviewGaps, reviewQuotaDiff, reviewRisks, reviewStops, reviewTiming,
+  reviewDirection, reviewExternal, reviewProblems, reviewGaps, reviewQuotaDiff, reviewRisks, reviewStops, reviewTiming,
   type ReformRow
 } from "@/lib/reform2027Data";
 
@@ -59,6 +59,28 @@ export function Reform2027Detail() {
           54명을 남겨 총 입학정원 1,193명을 제시합니다. 1안은 완전 계열제, 2안은 현행 모집 방식을 유지하면서 단과대학을 재편하는 안입니다.
         </p>
       </header>
+
+      <section className="eval-story" aria-labelledby="reform-problems-title">
+        <span className="kicker">잠정</span>
+        <h2 id="reform-problems-title">1안·2안의 문제</h2>
+        <p className="eval-lead">
+          개편안 원문은 배포되지 않아, 발표 내용을 옮긴 자료로 검토했습니다. 근거는 아래 구성요소별 평가와 근거 ①~③에 있습니다.
+        </p>
+        <div className="sim-table-wrap">
+          <table className="sim-table reform-table">
+            <caption className="sr-only">2027 개편안 1안·2안의 문제</caption>
+            <thead><tr><th scope="col">안</th><th scope="col">문제</th></tr></thead>
+            <tbody>
+              {reviewProblems.map((p) => (
+                <tr key={p.plan}>
+                  <th scope="row">{p.plan}</th>
+                  <td><b>{p.title}</b><br />{p.text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="eval-story" aria-labelledby="reform-review-direction-title">
         <span className="kicker">잠정</span>
