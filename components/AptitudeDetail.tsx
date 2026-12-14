@@ -140,7 +140,7 @@ export function AptitudeDetail() {
                 <th>후보</th>
                 <th>근거</th>
                 <th>근거 강도</th>
-                <th>반대 논거</th>
+                <th>한계와 반대 근거</th>
               </tr>
             </thead>
             <tbody>

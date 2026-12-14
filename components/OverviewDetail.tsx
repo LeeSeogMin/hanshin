@@ -29,7 +29,7 @@ export function OverviewDetail() {
 
       <section className="eval-decisive summary-verdict" aria-labelledby="overview-conclusion">
         <span className="kicker">전체 결론</span>
-        <h2 id="overview-conclusion">계열제 평가가 개편보다 먼저입니다</h2>
+        <h2 id="overview-conclusion">개편 전에 계열제 성과를 평가해야 합니다</h2>
         <ol className="ov-conclusion">
           {overviewConclusion.map((t) => (
             <li key={t}>{t}</li>
